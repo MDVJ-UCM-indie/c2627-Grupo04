@@ -1,5 +1,17 @@
 fileFormatVersion: 2
-guid: 377b315a221ca0e4098b2cec8f780032
+<<<<<<< HEAD
+<<<<<<<< HEAD:Assets/Prefabs.meta
+guid: 0986dac0b95ae0f44b3761ce8c7d9085
+========
+guid: 48bc6e6a04bc9d94981d1ae7d0607a22
+>>>>>>>> main:Assets/_Store.meta
+=======
+<<<<<<<< HEAD:Assets/Meshes.meta
+guid: c6d13132a31ef784f909dc40ba6091fb
+========
+guid: a7c78c8156fead0439f152b06dfad6b8
+>>>>>>>> main:Assets/Prefabs.meta
+>>>>>>> main
 folderAsset: yes
 DefaultImporter:
   externalObjects: {}
