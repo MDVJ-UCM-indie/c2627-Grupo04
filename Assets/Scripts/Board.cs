@@ -4,10 +4,17 @@ using UnityEngine.Assertions;
 
 public class Board : MonoBehaviour
 {
-    [SerializeField, Range(1, 20)] int numRows = 8, numColumns = 10;
+    [Header("Start Configuration")]
+    [SerializeField, Range(1, 20)] int numRows = 8;
+    [SerializeField, Range(1, 20)] int numColumns = 10;
     [SerializeField, Range(1f, 10f)] float boardRowSpacing = 1f, boardColumnSpacing = 1f;
-    [SerializeField] GameObject whiteCellGO, blackCellGO;
     [SerializeField] Constants.BoardCellColor boardCellStartingColor = Constants.BoardCellColor.Black;
+
+    [Header("Cells GO")]
+    [SerializeField] GameObject whiteCellGO;
+    [SerializeField] GameObject blackCellGO;
+
+    [Header("Movement Testing")]
     [SerializeField] Constants.PieceType pieceToMove = Constants.PieceType.Pawn;
     [SerializeField, Range(0, 19)] int moveStartRow = 8, moveStartColumn = 10;
 
@@ -44,14 +51,6 @@ public class Board : MonoBehaviour
             }
             currentCellColor = NextCellColor(rowStartingColor);
         }
-
-        /*for (int nrow = 0; nrow < numRows; nrow++)
-        {
-            for (int ncol = 0; ncol < numColumns; ncol++)
-            {
-                Debug.Log(boardCellsMatrix[nrow, ncol].name);
-            }
-        }*/
     }
 
     // Update is called once per frame
