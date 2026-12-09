@@ -2,29 +2,48 @@ using System;
 using UnityEngine;
 using UnityEngine.Assertions;
 
+using static Constants;
+
 public class Board : MonoBehaviour
 {
     [Header("Start Configuration")]
     [SerializeField, Range(1, 20)] int numRows = 8;
     [SerializeField, Range(1, 20)] int numColumns = 10;
     [SerializeField, Range(1f, 10f)] float boardRowSpacing = 1f, boardColumnSpacing = 1f;
-    [SerializeField] Constants.BoardCellColor boardCellStartingColor = Constants.BoardCellColor.Black;
+    [SerializeField] BoardCellColor boardCellStartingColor = BoardCellColor.Black;
 
     [Header("Cells GO")]
     [SerializeField] GameObject whiteCellGO;
     [SerializeField] GameObject blackCellGO;
 
     [Header("Movement Testing")]
-    [SerializeField] Constants.PieceType pieceToMove = Constants.PieceType.Pawn;
+    [SerializeField] PieceType pieceToMove = PieceType.Pawn;
     [SerializeField, Range(0, 19)] int moveStartRow = 8, moveStartColumn = 10;
 
     GameObject[,] boardCellsMatrix;
 
+    private void OnValidate()
+    {
+        CreateBoard();
+    }
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        Constants.BoardCellColor currentCellColor = boardCellStartingColor;
-        Constants.BoardCellColor rowStartingColor;
+        CreateBoard();
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        ClearMovementBoard();
+        ShowMovementOptions();
+    }
+
+    void CreateBoard()
+    {
+        BoardCellColor currentCellColor = boardCellStartingColor;
+        BoardCellColor rowStartingColor;
         GameObject currentCellGO;
         Vector3 boardCellSpacing = new Vector3(boardRowSpacing, 0, boardColumnSpacing);
         boardCellsMatrix = new GameObject[numRows, numColumns];
@@ -39,8 +58,8 @@ public class Board : MonoBehaviour
             {
                 switch (currentCellColor)
                 {
-                    case Constants.BoardCellColor.Black: currentCellGO = blackCellGO; break;
-                    case Constants.BoardCellColor.White: currentCellGO = whiteCellGO; break;
+                    case BoardCellColor.Black: currentCellGO = blackCellGO; break;
+                    case BoardCellColor.White: currentCellGO = whiteCellGO; break;
                     default: currentCellGO = blackCellGO; break;
                 }
                 Vector3 pos = transform.position + Vector3.right * ncol * boardColumnSpacing + Vector3.forward * nrow * boardRowSpacing;
@@ -53,22 +72,15 @@ public class Board : MonoBehaviour
         }
     }
 
-    // Update is called once per frame
-    void Update()
+    BoardCellColor NextCellColor(BoardCellColor currentCellColor)
     {
-        ClearMovementBoard();
-        ShowMovementOptions();
-    }
-
-    Constants.BoardCellColor NextCellColor(Constants.BoardCellColor currentCellColor)
-    {
-        //int numValues = Enum.GetNames(typeof(Constants.BoardCellColor)).Length;
-        Constants.BoardCellColor newCellColor;
+        //int numValues = Enum.GetNames(typeof(BoardCellColor)).Length;
+        BoardCellColor newCellColor;
         switch (currentCellColor)
         {
-            case Constants.BoardCellColor.Black: newCellColor = Constants.BoardCellColor.White; break;
-            case Constants.BoardCellColor.White: newCellColor = Constants.BoardCellColor.Black; break;
-            default: newCellColor = Constants.BoardCellColor.Black; break;
+            case BoardCellColor.Black: newCellColor = BoardCellColor.White; break;
+            case BoardCellColor.White: newCellColor = BoardCellColor.Black; break;
+            default: newCellColor = BoardCellColor.Black; break;
         }
         return newCellColor;
     }
@@ -80,12 +92,12 @@ public class Board : MonoBehaviour
 
         switch (pieceToMove)
         {
-            case Constants.PieceType.Pawn: MovementPawn(); break;
-            case Constants.PieceType.Knight: MovementKnight(); break;
-            case Constants.PieceType.Bishop: MovementBishop(); break;
-            case Constants.PieceType.Rook: MovementRook(); break;
-            case Constants.PieceType.Queen: MovementQueen(); break;
-            case Constants.PieceType.King: MovementKing(); break;
+            case PieceType.Pawn: MovementPawn(); break;
+            case PieceType.Knight: MovementKnight(); break;
+            case PieceType.Bishop: MovementBishop(); break;
+            case PieceType.Rook: MovementRook(); break;
+            case PieceType.Queen: MovementQueen(); break;
+            case PieceType.King: MovementKing(); break;
         }
     }
 
