@@ -43,7 +43,7 @@ public class Board : MonoBehaviour
                     case Constants.BoardCellColor.White: currentCellGO = whiteCellGO; break;
                     default: currentCellGO = blackCellGO; break;
                 }
-                Vector3 pos = transform.position + Vector3.right * ncol * boardColumnSpacing + Vector3.forward * nrow * boardRowSpacing;
+                Vector3 pos = transform.position + new Vector3(ncol * boardColumnSpacing, -0.5f, nrow * boardRowSpacing);
                 GameObject cellGO = Instantiate(currentCellGO, pos, Quaternion.identity, rowGO.transform);
                 cellGO.name = $"Cell[{nrow},{ncol}]";
                 boardCellsMatrix[nrow, ncol] = cellGO;
@@ -200,5 +200,18 @@ public class Board : MonoBehaviour
                 boardCellsMatrix[nrow, ncol].GetComponent<BoardCell>().ResetCell();
             }
         }
+    }
+
+    public Vector3 BoardPositionToWorldPosition(Vector2Int board_position, float y)
+    {
+        return new Vector3(boardRowSpacing * (board_position.x + 0.5f), y, boardColumnSpacing * (board_position.y + 0.5f));
+    }
+
+    public Vector2Int WorldPositionToBoardPosition(Vector3 world_position)
+    {
+        return new Vector2Int(
+            Mathf.FloorToInt(world_position.x / boardRowSpacing - 0.5f),
+            Mathf.FloorToInt(world_position.z / boardColumnSpacing - 0.5f)
+        );
     }
 }

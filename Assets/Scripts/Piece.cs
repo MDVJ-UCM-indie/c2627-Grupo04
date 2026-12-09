@@ -12,6 +12,13 @@ public class Piece : MonoBehaviour
     [SerializeField]
     public Vector2Int position;
     public PieceManager manager;
+    public bool selected = false;
+
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    void Start()
+    {
+        
+    }
 
     void OnValidate()
     {
@@ -38,10 +45,24 @@ public class Piece : MonoBehaviour
             case PieceType.Queen:  { filter.mesh = manager.queen_mesh; } break;
             case PieceType.King:   { filter.mesh = manager.king_mesh; } break;
         }
+        MeshCollider collider = GetComponent<MeshCollider>();
+        if (collider == null)
+        {
+            Debug.Log("Mesh collider not found.");
+            return;
+        }
+        switch (type) {
+            case PieceType.Pawn:   { collider.sharedMesh = manager.pawn_mesh; } break;
+            case PieceType.Knight: { collider.sharedMesh = manager.knight_mesh; } break;
+            case PieceType.Bishop: { collider.sharedMesh = manager.bishop_mesh; } break;
+            case PieceType.Rook:   { collider.sharedMesh = manager.rook_mesh; } break;
+            case PieceType.Queen:  { collider.sharedMesh = manager.queen_mesh; } break;
+            case PieceType.King:   { collider.sharedMesh = manager.king_mesh; } break;
+        }
         MeshRenderer renderer = GetComponent<MeshRenderer>();
         if (renderer == null)
         {
-            Debug.Log("Mehs renderer couldn't be found.");
+            Debug.Log("Mesh renderer couldn't be found.");
             return;
         }
         switch (color)
@@ -81,18 +102,13 @@ public class Piece : MonoBehaviour
 
     public void UpdatePosition()
     {
-        transform.position = manager.square_length * new Vector3(position.x + 0.5f, 0, position.y + 0.5f);
+        float y = selected ? 1f : 0f;
+        transform.position = manager.BoardPositionToWorldPosition(position, y);
     }
 
     public void Move(Vector2Int destination)
     {
         position = destination;
-    }
-
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
     }
 
     // Update is called once per frame

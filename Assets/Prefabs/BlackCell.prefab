@@ -239,6 +239,7 @@ GameObject:
   - component: {fileID: 6325163492996667933}
   - component: {fileID: 5465880816909490965}
   - component: {fileID: 1840744054474904147}
+  - component: {fileID: -9016551832151778661}
   m_Layer: 0
   m_Name: BlackCell
   m_TagString: Untagged
@@ -355,3 +356,30 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Cell
   movementPlane: {fileID: 7756721985094204549}
   selectionPlane: {fileID: 3900927137293013765}
+--- !u!54 &-9016551832151778661
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8095038783421644511}
+  serializedVersion: 5
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 0
+  m_IsKinematic: 1
+  m_Interpolate: 0
+  m_Constraints: 0
+  m_CollisionDetection: 0

@@ -4,8 +4,6 @@ using static Constants;
 public class PieceManager : MonoBehaviour
 {
     [SerializeField]
-    public float square_length = 1f;
-    [SerializeField]
     public Material black_material;
     [SerializeField]
     public Material white_material;
@@ -25,7 +23,6 @@ public class PieceManager : MonoBehaviour
     public Vector2Int black_forward;
     [SerializeField]
     public Vector2Int white_forward;
-    public Piece grabbed_piece;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
