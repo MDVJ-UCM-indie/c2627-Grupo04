@@ -22,10 +22,10 @@ public class Board : MonoBehaviour
 
     GameObject[,] boardCellsMatrix;
 
-    private void OnValidate()
+    /*private void OnValidate()
     {
         CreateBoard();
-    }
+    }*/
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
