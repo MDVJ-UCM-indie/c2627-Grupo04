@@ -11,7 +11,17 @@ public class Piece : MonoBehaviour
     public PieceColor color;
     [SerializeField]
     public Vector2Int position;
+    [SerializeField]
     public PieceManager manager;
+    [SerializeField]
+    public Board board;
+    [SerializeField]
+    public MeshCollider meshCollider;
+    [SerializeField]
+    public MeshFilter meshFilter;
+    [SerializeField]
+    public MeshRenderer meshRenderer;
+    [SerializeField]
     public bool selected = false;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -22,53 +32,27 @@ public class Piece : MonoBehaviour
 
     void OnValidate()
     {
-        if (manager == null)
+        if (manager != null)
         {
-            manager = GetComponentInParent<PieceManager>();
-            if (manager == null)
+            if (meshFilter != null && meshCollider != null)
             {
-                Debug.Log("Piece manager not found.");
-                return;
-            }  
-        }
-        MeshFilter filter = GetComponent<MeshFilter>();
-        if (filter == null)
-        {
-            Debug.Log("Mesh Filter not found.");
-            return;
-        }
-        switch (type) {
-            case PieceType.Pawn:   { filter.mesh = manager.pawn_mesh; } break;
-            case PieceType.Knight: { filter.mesh = manager.knight_mesh; } break;
-            case PieceType.Bishop: { filter.mesh = manager.bishop_mesh; } break;
-            case PieceType.Rook:   { filter.mesh = manager.rook_mesh; } break;
-            case PieceType.Queen:  { filter.mesh = manager.queen_mesh; } break;
-            case PieceType.King:   { filter.mesh = manager.king_mesh; } break;
-        }
-        MeshCollider collider = GetComponent<MeshCollider>();
-        if (collider == null)
-        {
-            Debug.Log("Mesh collider not found.");
-            return;
-        }
-        switch (type) {
-            case PieceType.Pawn:   { collider.sharedMesh = manager.pawn_mesh; } break;
-            case PieceType.Knight: { collider.sharedMesh = manager.knight_mesh; } break;
-            case PieceType.Bishop: { collider.sharedMesh = manager.bishop_mesh; } break;
-            case PieceType.Rook:   { collider.sharedMesh = manager.rook_mesh; } break;
-            case PieceType.Queen:  { collider.sharedMesh = manager.queen_mesh; } break;
-            case PieceType.King:   { collider.sharedMesh = manager.king_mesh; } break;
-        }
-        MeshRenderer renderer = GetComponent<MeshRenderer>();
-        if (renderer == null)
-        {
-            Debug.Log("Mesh renderer couldn't be found.");
-            return;
-        }
-        switch (color)
-        {
-            case PieceColor.White: { renderer.material = manager.white_material; } break;
-            case PieceColor.Black: { renderer.material = manager.black_material; } break;
+                switch (type) {
+                    case PieceType.Pawn:   { meshFilter.mesh = manager.pawn_mesh;   meshCollider.sharedMesh = manager.pawn_mesh; } break;
+                    case PieceType.Knight: { meshFilter.mesh = manager.knight_mesh; meshCollider.sharedMesh = manager.knight_mesh; } break;
+                    case PieceType.Bishop: { meshFilter.mesh = manager.bishop_mesh; meshCollider.sharedMesh = manager.bishop_mesh; } break;
+                    case PieceType.Rook:   { meshFilter.mesh = manager.rook_mesh;   meshCollider.sharedMesh = manager.rook_mesh; } break;
+                    case PieceType.Queen:  { meshFilter.mesh = manager.queen_mesh;  meshCollider.sharedMesh = manager.queen_mesh; } break;
+                    case PieceType.King:   { meshFilter.mesh = manager.king_mesh;   meshCollider.sharedMesh = manager.king_mesh; } break;
+                }
+            }
+            if (meshRenderer != null)
+            {
+                switch (color)
+                {
+                    case PieceColor.White: { meshRenderer.material = manager.white_material; } break;
+                    case PieceColor.Black: { meshRenderer.material = manager.black_material; } break;
+                }
+            }
         }
         UpdatePosition();
     }
@@ -102,8 +86,11 @@ public class Piece : MonoBehaviour
 
     public void UpdatePosition()
     {
-        float y = selected ? 1f : 0f;
-        transform.position = manager.BoardPositionToWorldPosition(position, y);
+        if (board != null)
+        {
+            float y = selected ? 1f : 0f;
+            transform.position = board.BoardPositionToWorldPosition(position, y);
+        }
     }
 
     public void Move(Vector2Int destination)

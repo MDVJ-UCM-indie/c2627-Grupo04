@@ -136,6 +136,10 @@ PrefabInstance:
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 2117185338475910852, guid: 93f6d0c9b6466ce48905f92af28c6717, type: 3}
+      propertyPath: board
+      value: 
+      objectReference: {fileID: 2060030726}
+    - target: {fileID: 2117185338475910852, guid: 93f6d0c9b6466ce48905f92af28c6717, type: 3}
       propertyPath: manager
       value: 
       objectReference: {fileID: 2060030724}
@@ -226,6 +230,10 @@ PrefabInstance:
       value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 2117185338475910852, guid: 93f6d0c9b6466ce48905f92af28c6717, type: 3}
+      propertyPath: board
+      value: 
+      objectReference: {fileID: 2060030726}
+    - target: {fileID: 2117185338475910852, guid: 93f6d0c9b6466ce48905f92af28c6717, type: 3}
       propertyPath: color
       value: 1
       objectReference: {fileID: 0}
@@ -315,6 +323,10 @@ PrefabInstance:
       propertyPath: type
       value: 3
       objectReference: {fileID: 0}
+    - target: {fileID: 2117185338475910852, guid: 93f6d0c9b6466ce48905f92af28c6717, type: 3}
+      propertyPath: board
+      value: 
+      objectReference: {fileID: 2060030726}
     - target: {fileID: 2117185338475910852, guid: 93f6d0c9b6466ce48905f92af28c6717, type: 3}
       propertyPath: manager
       value: 
@@ -525,6 +537,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2117185338475910852, guid: 93f6d0c9b6466ce48905f92af28c6717, type: 3}
+      propertyPath: board
+      value: 
+      objectReference: {fileID: 2060030726}
+    - target: {fileID: 2117185338475910852, guid: 93f6d0c9b6466ce48905f92af28c6717, type: 3}
       propertyPath: manager
       value: 
       objectReference: {fileID: 2060030724}
@@ -598,6 +614,10 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 7a7dddb8cb5ac5b43a237f12be310db3, type: 2}
+    - target: {fileID: 2117185338475910852, guid: 93f6d0c9b6466ce48905f92af28c6717, type: 3}
+      propertyPath: board
+      value: 
+      objectReference: {fileID: 2060030726}
     - target: {fileID: 2117185338475910852, guid: 93f6d0c9b6466ce48905f92af28c6717, type: 3}
       propertyPath: color
       value: 1
@@ -688,6 +708,10 @@ PrefabInstance:
       propertyPath: type
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 2117185338475910852, guid: 93f6d0c9b6466ce48905f92af28c6717, type: 3}
+      propertyPath: board
+      value: 
+      objectReference: {fileID: 2060030726}
     - target: {fileID: 2117185338475910852, guid: 93f6d0c9b6466ce48905f92af28c6717, type: 3}
       propertyPath: color
       value: 1
@@ -782,6 +806,10 @@ PrefabInstance:
       propertyPath: type
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 2117185338475910852, guid: 93f6d0c9b6466ce48905f92af28c6717, type: 3}
+      propertyPath: board
+      value: 
+      objectReference: {fileID: 2060030726}
     - target: {fileID: 2117185338475910852, guid: 93f6d0c9b6466ce48905f92af28c6717, type: 3}
       propertyPath: color
       value: 1
@@ -1147,9 +1175,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 737156d37344c6b46ab49c2aff51aec9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Grabber
+  cam: {fileID: 429244850}
   held: {fileID: 0}
   cursor: {fileID: 1751054666}
-  board: {fileID: 0}
+  board: {fileID: 2060030726}
 --- !u!1001 &432097915
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1162,6 +1191,10 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 7a7dddb8cb5ac5b43a237f12be310db3, type: 2}
+    - target: {fileID: 2117185338475910852, guid: 93f6d0c9b6466ce48905f92af28c6717, type: 3}
+      propertyPath: board
+      value: 
+      objectReference: {fileID: 2060030726}
     - target: {fileID: 2117185338475910852, guid: 93f6d0c9b6466ce48905f92af28c6717, type: 3}
       propertyPath: color
       value: 1
@@ -1249,6 +1282,10 @@ PrefabInstance:
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 2117185338475910852, guid: 93f6d0c9b6466ce48905f92af28c6717, type: 3}
+      propertyPath: board
+      value: 
+      objectReference: {fileID: 2060030726}
+    - target: {fileID: 2117185338475910852, guid: 93f6d0c9b6466ce48905f92af28c6717, type: 3}
       propertyPath: manager
       value: 
       objectReference: {fileID: 2060030724}
@@ -1323,6 +1360,10 @@ PrefabInstance:
     m_TransformParent: {fileID: 2060030723}
     m_Modifications:
     - target: {fileID: 2117185338475910852, guid: 93f6d0c9b6466ce48905f92af28c6717, type: 3}
+      propertyPath: board
+      value: 
+      objectReference: {fileID: 2060030726}
+    - target: {fileID: 2117185338475910852, guid: 93f6d0c9b6466ce48905f92af28c6717, type: 3}
       propertyPath: manager
       value: 
       objectReference: {fileID: 2060030724}
@@ -1396,6 +1437,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 2060030723}
     m_Modifications:
+    - target: {fileID: 2117185338475910852, guid: 93f6d0c9b6466ce48905f92af28c6717, type: 3}
+      propertyPath: board
+      value: 
+      objectReference: {fileID: 2060030726}
     - target: {fileID: 2117185338475910852, guid: 93f6d0c9b6466ce48905f92af28c6717, type: 3}
       propertyPath: manager
       value: 
@@ -1474,6 +1519,10 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 7a7dddb8cb5ac5b43a237f12be310db3, type: 2}
+    - target: {fileID: 2117185338475910852, guid: 93f6d0c9b6466ce48905f92af28c6717, type: 3}
+      propertyPath: board
+      value: 
+      objectReference: {fileID: 2060030726}
     - target: {fileID: 2117185338475910852, guid: 93f6d0c9b6466ce48905f92af28c6717, type: 3}
       propertyPath: color
       value: 1
@@ -1561,6 +1610,10 @@ PrefabInstance:
       value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 2117185338475910852, guid: 93f6d0c9b6466ce48905f92af28c6717, type: 3}
+      propertyPath: board
+      value: 
+      objectReference: {fileID: 2060030726}
+    - target: {fileID: 2117185338475910852, guid: 93f6d0c9b6466ce48905f92af28c6717, type: 3}
       propertyPath: manager
       value: 
       objectReference: {fileID: 2060030724}
@@ -1638,6 +1691,10 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 7a7dddb8cb5ac5b43a237f12be310db3, type: 2}
+    - target: {fileID: 2117185338475910852, guid: 93f6d0c9b6466ce48905f92af28c6717, type: 3}
+      propertyPath: board
+      value: 
+      objectReference: {fileID: 2060030726}
     - target: {fileID: 2117185338475910852, guid: 93f6d0c9b6466ce48905f92af28c6717, type: 3}
       propertyPath: color
       value: 1
@@ -1725,6 +1782,10 @@ PrefabInstance:
       value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 2117185338475910852, guid: 93f6d0c9b6466ce48905f92af28c6717, type: 3}
+      propertyPath: board
+      value: 
+      objectReference: {fileID: 2060030726}
+    - target: {fileID: 2117185338475910852, guid: 93f6d0c9b6466ce48905f92af28c6717, type: 3}
       propertyPath: manager
       value: 
       objectReference: {fileID: 2060030724}
@@ -1802,6 +1863,10 @@ PrefabInstance:
       propertyPath: type
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 2117185338475910852, guid: 93f6d0c9b6466ce48905f92af28c6717, type: 3}
+      propertyPath: board
+      value: 
+      objectReference: {fileID: 2060030726}
     - target: {fileID: 2117185338475910852, guid: 93f6d0c9b6466ce48905f92af28c6717, type: 3}
       propertyPath: manager
       value: 
@@ -1968,6 +2033,10 @@ PrefabInstance:
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 2117185338475910852, guid: 93f6d0c9b6466ce48905f92af28c6717, type: 3}
+      propertyPath: board
+      value: 
+      objectReference: {fileID: 2060030726}
+    - target: {fileID: 2117185338475910852, guid: 93f6d0c9b6466ce48905f92af28c6717, type: 3}
       propertyPath: color
       value: 1
       objectReference: {fileID: 0}
@@ -2050,6 +2119,10 @@ PrefabInstance:
     m_TransformParent: {fileID: 2060030723}
     m_Modifications:
     - target: {fileID: 2117185338475910852, guid: 93f6d0c9b6466ce48905f92af28c6717, type: 3}
+      propertyPath: board
+      value: 
+      objectReference: {fileID: 2060030726}
+    - target: {fileID: 2117185338475910852, guid: 93f6d0c9b6466ce48905f92af28c6717, type: 3}
       propertyPath: manager
       value: 
       objectReference: {fileID: 2060030724}
@@ -2123,6 +2196,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 2060030723}
     m_Modifications:
+    - target: {fileID: 2117185338475910852, guid: 93f6d0c9b6466ce48905f92af28c6717, type: 3}
+      propertyPath: board
+      value: 
+      objectReference: {fileID: 2060030726}
     - target: {fileID: 2117185338475910852, guid: 93f6d0c9b6466ce48905f92af28c6717, type: 3}
       propertyPath: manager
       value: 
@@ -2201,6 +2278,10 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 7a7dddb8cb5ac5b43a237f12be310db3, type: 2}
+    - target: {fileID: 2117185338475910852, guid: 93f6d0c9b6466ce48905f92af28c6717, type: 3}
+      propertyPath: board
+      value: 
+      objectReference: {fileID: 2060030726}
     - target: {fileID: 2117185338475910852, guid: 93f6d0c9b6466ce48905f92af28c6717, type: 3}
       propertyPath: color
       value: 1
@@ -2288,6 +2369,10 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2117185338475910852, guid: 93f6d0c9b6466ce48905f92af28c6717, type: 3}
+      propertyPath: board
+      value: 
+      objectReference: {fileID: 2060030726}
+    - target: {fileID: 2117185338475910852, guid: 93f6d0c9b6466ce48905f92af28c6717, type: 3}
       propertyPath: manager
       value: 
       objectReference: {fileID: 2060030724}
@@ -2370,6 +2455,10 @@ PrefabInstance:
       value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 2117185338475910852, guid: 93f6d0c9b6466ce48905f92af28c6717, type: 3}
+      propertyPath: board
+      value: 
+      objectReference: {fileID: 2060030726}
+    - target: {fileID: 2117185338475910852, guid: 93f6d0c9b6466ce48905f92af28c6717, type: 3}
       propertyPath: manager
       value: 
       objectReference: {fileID: 2060030724}
@@ -2443,6 +2532,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 2060030723}
     m_Modifications:
+    - target: {fileID: 2117185338475910852, guid: 93f6d0c9b6466ce48905f92af28c6717, type: 3}
+      propertyPath: board
+      value: 
+      objectReference: {fileID: 2060030726}
     - target: {fileID: 2117185338475910852, guid: 93f6d0c9b6466ce48905f92af28c6717, type: 3}
       propertyPath: manager
       value: 
@@ -2620,6 +2713,10 @@ PrefabInstance:
       value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 2117185338475910852, guid: 93f6d0c9b6466ce48905f92af28c6717, type: 3}
+      propertyPath: board
+      value: 
+      objectReference: {fileID: 2060030726}
+    - target: {fileID: 2117185338475910852, guid: 93f6d0c9b6466ce48905f92af28c6717, type: 3}
       propertyPath: color
       value: 1
       objectReference: {fileID: 0}
@@ -2714,6 +2811,10 @@ PrefabInstance:
       value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 2117185338475910852, guid: 93f6d0c9b6466ce48905f92af28c6717, type: 3}
+      propertyPath: board
+      value: 
+      objectReference: {fileID: 2060030726}
+    - target: {fileID: 2117185338475910852, guid: 93f6d0c9b6466ce48905f92af28c6717, type: 3}
       propertyPath: color
       value: 1
       objectReference: {fileID: 0}
@@ -2799,6 +2900,10 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 7a7dddb8cb5ac5b43a237f12be310db3, type: 2}
+    - target: {fileID: 2117185338475910852, guid: 93f6d0c9b6466ce48905f92af28c6717, type: 3}
+      propertyPath: board
+      value: 
+      objectReference: {fileID: 2060030726}
     - target: {fileID: 2117185338475910852, guid: 93f6d0c9b6466ce48905f92af28c6717, type: 3}
       propertyPath: color
       value: 1
@@ -2886,6 +2991,10 @@ PrefabInstance:
       value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 2117185338475910852, guid: 93f6d0c9b6466ce48905f92af28c6717, type: 3}
+      propertyPath: board
+      value: 
+      objectReference: {fileID: 2060030726}
+    - target: {fileID: 2117185338475910852, guid: 93f6d0c9b6466ce48905f92af28c6717, type: 3}
       propertyPath: color
       value: 1
       objectReference: {fileID: 0}
@@ -2968,6 +3077,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 2100000, guid: 7a7dddb8cb5ac5b43a237f12be310db3, type: 2}
     - target: {fileID: 2117185338475910852, guid: 93f6d0c9b6466ce48905f92af28c6717, type: 3}
+      propertyPath: board
+      value: 
+      objectReference: {fileID: 2060030726}
+    - target: {fileID: 2117185338475910852, guid: 93f6d0c9b6466ce48905f92af28c6717, type: 3}
       propertyPath: color
       value: 1
       objectReference: {fileID: 0}
@@ -3045,6 +3158,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 2060030723}
     m_Modifications:
+    - target: {fileID: 2117185338475910852, guid: 93f6d0c9b6466ce48905f92af28c6717, type: 3}
+      propertyPath: board
+      value: 
+      objectReference: {fileID: 2060030726}
     - target: {fileID: 2117185338475910852, guid: 93f6d0c9b6466ce48905f92af28c6717, type: 3}
       propertyPath: manager
       value: 
@@ -3132,6 +3249,10 @@ PrefabInstance:
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 2117185338475910852, guid: 93f6d0c9b6466ce48905f92af28c6717, type: 3}
+      propertyPath: board
+      value: 
+      objectReference: {fileID: 2060030726}
+    - target: {fileID: 2117185338475910852, guid: 93f6d0c9b6466ce48905f92af28c6717, type: 3}
       propertyPath: color
       value: 1
       objectReference: {fileID: 0}
@@ -3213,6 +3334,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 2060030723}
     m_Modifications:
+    - target: {fileID: 2117185338475910852, guid: 93f6d0c9b6466ce48905f92af28c6717, type: 3}
+      propertyPath: board
+      value: 
+      objectReference: {fileID: 2060030726}
     - target: {fileID: 2117185338475910852, guid: 93f6d0c9b6466ce48905f92af28c6717, type: 3}
       propertyPath: manager
       value: 
@@ -3357,7 +3482,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6d988bf2816a9ab4a84507ddcaf88aee, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PieceManager
-  square_length: 1
   black_material: {fileID: 2100000, guid: 7a7dddb8cb5ac5b43a237f12be310db3, type: 2}
   white_material: {fileID: 2100000, guid: 4abfbceb2bad4a04a9e091fc74c23ed8, type: 2}
   pawn_mesh: {fileID: 1705324974331375986, guid: 274612e7e8870b64e814ea68bdfddeb2, type: 3}
@@ -3380,7 +3504,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b26545578e9f1d04d968c080402cd724, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Board
-  numRows: 8
+  numRows: 10
   numColumns: 10
   boardRowSpacing: 1
   boardColumnSpacing: 1
@@ -3389,7 +3513,7 @@ MonoBehaviour:
   blackCellGO: {fileID: 8095038783421644511, guid: 8c8ed0064134e3e45bd968d8f81b3798, type: 3}
   pieceToMove: 0
   moveStartRow: 8
-  moveStartColumn: 10
+  moveStartColumn: 9
 --- !u!1001 &2097920533
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3402,6 +3526,10 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 7a7dddb8cb5ac5b43a237f12be310db3, type: 2}
+    - target: {fileID: 2117185338475910852, guid: 93f6d0c9b6466ce48905f92af28c6717, type: 3}
+      propertyPath: board
+      value: 
+      objectReference: {fileID: 2060030726}
     - target: {fileID: 2117185338475910852, guid: 93f6d0c9b6466ce48905f92af28c6717, type: 3}
       propertyPath: color
       value: 1

@@ -4,14 +4,14 @@ using static UnityEngine.InputSystem.InputAction;
 
 public class Grabber : MonoBehaviour
 {
+    [SerializeField]
     Camera cam;
+    [SerializeField]
     public Piece held = null;
+    [SerializeField]
     public GameObject cursor;
+    [SerializeField]
     public Board board;
-    void Awake()
-    {
-        cam = GetComponent<Camera>();
-    }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -59,15 +59,13 @@ public class Grabber : MonoBehaviour
 
             Ray ray = cam.ScreenPointToRay(mouse.position.ReadValue());
             bool ray_hit = Physics.Raycast(ray, out var hit, Mathf.Infinity, ~0, QueryTriggerInteraction.Ignore);
-            if (ray_hit && hit.transform.gameObject == board.gameObject)
+            if (ray_hit)
             {
-                Vector3 cursor_position = new Vector3
+                BoardCell cell = hit.transform.gameObject.GetComponent<BoardCell>();
+                if (cell != null)
                 {
-                    x = Mathf.Floor(hit.point.x) + 0.5f,
-                    y = cursor.transform.position.y,
-                    z = Mathf.Floor(hit.point.z) + 0.5f
-                };
-                cursor.transform.position = cursor_position;
+                    cursor.transform.position = board.BoardPositionToWorldPosition(cell.position, cursor.transform.position.y);
+                }
             }
         }
     }
