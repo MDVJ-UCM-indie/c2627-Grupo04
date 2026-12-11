@@ -12,6 +12,8 @@ public class Grabber : MonoBehaviour
     public GameObject cursor;
     [SerializeField]
     public Board board;
+    [SerializeField]
+    public PlayerTurn turn;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -33,13 +35,26 @@ public class Grabber : MonoBehaviour
             {
                 if (!ray_hit) return;
                 if (hit.rigidbody == null) return;
-                held = hit.rigidbody.GetComponent<Piece>();
-                if (held != null) held.selected = true;
+                Piece piece = hit.rigidbody.GetComponent<Piece>();
+                if (piece == null) return;
+                // Solo se puede coger la ficha del jugador y solo si le quedan movimientos
+                if (turn != null && !turn.CanGrab(piece)) return;
+                held = piece;
+                held.selected = true;
             }
             else
             {
+                Vector2Int target = board.WorldPositionToBoardPosition(cursor.transform.position);
                 held.selected = false;
-                held.position = board.WorldPositionToBoardPosition(cursor.transform.position);
+                if (turn != null)
+                {
+                    // Si el movimiento no es válido, la ficha vuelve a su casilla y no se gasta movimiento
+                    turn.TryMove(held, target);
+                }
+                else
+                {
+                    held.position = target;
+                }
                 held = null;
                 cursor.SetActive(false);
             }

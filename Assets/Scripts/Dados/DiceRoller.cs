@@ -1,7 +1,6 @@
 using System;
 using UnityEngine;
 
-
 public readonly struct DiceResult
 {
     public readonly Constants.PieceType PieceType;
@@ -12,7 +11,6 @@ public readonly struct DiceResult
         PieceType = pieceType;
         Moves = moves;
     }
-
     public override string ToString() => $"{PieceType} x {Moves}";
 }
 
@@ -20,7 +18,7 @@ public readonly struct DiceResult
 public class DiceRoller : MonoBehaviour
 {
     [Header("Configuración")]
-    [Tooltip("Caras del dado de movimientos (1..N). Los dados 3D asumen 6.")]
+    [Tooltip("Caras del dado de movimientos (1..N)")]
     [SerializeField] private int movesDiceFaces = 6;
 
     //Se dispara al empezar una tirada (aún sin resultado)
@@ -31,16 +29,17 @@ public class DiceRoller : MonoBehaviour
 
     public DiceResult LastResult { get; private set; }
     public bool IsRolling { get; private set; }
-
-    //Lo activa una vista (p. ej. la 3D) que se encarga de llamar a Complete()
     public bool IsHandledExternally { get; set; }
+    public bool CanRoll {get; set;} = true;
 
     [ContextMenu("Roll")]
     public void Roll()
     {
         if (IsRolling) return;
+        if (!CanRoll)  return;
 
         IsRolling = true;
+        CanRoll = false;
         OnRollStarted?.Invoke();
 
         if (!IsHandledExternally)
@@ -54,13 +53,12 @@ public class DiceRoller : MonoBehaviour
         var pieceCount = Enum.GetValues(typeof(Constants.PieceType)).Length;
         var pieceType = (Constants.PieceType)UnityEngine.Random.Range(0, pieceCount);
 
-        // Dado 2: de 1 a movesDiceFaces (el máximo de Range con int es exclusivo)
+        // Dado 2: de 1 a movesDiceFaces (el máximo de Range con int es exclusivo, es decir, no añade el último, por ello el +1)
         var moves = UnityEngine.Random.Range(1, movesDiceFaces + 1);
 
         return new DiceResult(pieceType, moves);
     }
 
-    //Anuncia el resultado final y libera el lanzador para otra tirada
     public void Complete(DiceResult result)
     {
         LastResult = result;
