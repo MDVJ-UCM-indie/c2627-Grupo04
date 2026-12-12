@@ -1,4 +1,4 @@
-using System;
+    using System;
 using UnityEngine;
 using UnityEngine.Assertions;
 
@@ -17,10 +17,14 @@ public class Board : MonoBehaviour
     [SerializeField] GameObject blackCellGO;
 
     [Header("Movement Testing")]
+    [SerializeField] bool movementTesting = false;
     [SerializeField] PieceType pieceToMove = PieceType.Pawn;
     [SerializeField, Range(0, 19)] int moveStartRow = 8, moveStartColumn = 10;
 
     GameObject[,] boardCellsMatrix;
+
+    public int NumRows => numRows;
+    public int NumColumns => numColumns;
 
     /*private void OnValidate()
     {
@@ -36,6 +40,7 @@ public class Board : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+            if (!movementTesting) return;
         ClearMovementBoard();
         ShowMovementOptions();
     }
@@ -86,6 +91,39 @@ public class Board : MonoBehaviour
             default: newCellColor = BoardCellColor.Black; break;
         }
         return newCellColor;
+    }
+     public void ShowMovementOptionsFor(Piece piece)
+    {
+        if (boardCellsMatrix == null) return;
+
+        ClearMovementBoard();
+
+        for (int nrow = 0; nrow < numRows; nrow++)
+        {
+            for (int ncol = 0; ncol < numColumns; ncol++)
+            {
+                if (piece.CanMoveTo(new Vector2Int(nrow, ncol)))
+                {
+                    boardCellsMatrix[nrow, ncol].GetComponent<BoardCell>().LightOnCell();
+                }
+            }
+        }
+
+        if (IsCellInsideBoard(piece.position))
+        {
+            boardCellsMatrix[piece.position.x, piece.position.y].GetComponent<BoardCell>().SelectCell();
+        }
+    }
+    public bool HasLegalMove(Piece piece)
+    {
+        for (int nrow = 0; nrow < numRows; nrow++)
+        {
+            for (int ncol = 0; ncol < numColumns; ncol++)
+            {
+                if (piece.CanMoveTo(new Vector2Int(nrow, ncol))) return true;
+            }
+        }
+        return false;
     }
 
     void ShowMovementOptions()
@@ -197,16 +235,16 @@ public class Board : MonoBehaviour
         boardCellsMatrix[moveStartRow, moveStartColumn].GetComponent<BoardCell>().SelectCell();
     }
 
-    bool IsCellInsideBoard(int row, int column)
+    public bool IsCellInsideBoard(int row, int column)
     {
-        if (row < numRows && column < numColumns)
-        {
-            return true;
-        }
-        else return false;
+        return row >= 0 && row < numRows && column >= 0 && column < numColumns;
     }
 
-    void ClearMovementBoard()
+    public bool IsCellInsideBoard (Vector2Int cell){
+        return IsCellInsideBoard(cell.x, cell.y);
+    }
+
+    public void ClearMovementBoard()
     {
         for (int nrow = 0; nrow < numRows; nrow++)
         {
