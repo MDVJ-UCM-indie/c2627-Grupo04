@@ -1,6 +1,7 @@
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using static Constants;
 
 public class DiceUIView : MonoBehaviour
 {
@@ -27,8 +28,8 @@ public class DiceUIView : MonoBehaviour
 
     private void Start()
     {
-        pieceText.text = "Pieza: -";
-        movesText.text = "Movimientos: -";
+        pieceText.text = "";
+        movesText.text = "";
 
         if (rollOnStart) roller.Roll();
     }
@@ -37,7 +38,7 @@ public class DiceUIView : MonoBehaviour
 
     private void HandleRolled(DiceResult result)
     {
-        pieceText.text = $"Pieza: {result.PieceType}";
-        movesText.text = $"Movimientos: {result.Moves}";
+        pieceText.text = GetPieceTypeString(result.PieceType);
+        movesText.text = $"{result.Moves}";
     }
 }

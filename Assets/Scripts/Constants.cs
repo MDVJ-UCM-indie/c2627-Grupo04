@@ -8,4 +8,31 @@ public class Constants
     public enum PowerupType { }
     public enum BoardCellType { Normal, Obstacle, Powerup }
     public enum SceneNames { Board, Boss }
+    public static float boardRowSpacing = 1f, boardColumnSpacing = 1f;
+
+    public static Vector3 BoardPositionToWorldPosition(Vector2Int boardPosition, float y = 0f)
+    {
+        return new Vector3(boardRowSpacing * boardPosition.x, y, boardColumnSpacing * boardPosition.y);
+    }
+
+    public static Vector2Int WorldPositionToBoardPosition(Vector3 worldPosition)
+    {
+        return new Vector2Int(
+            Mathf.FloorToInt(worldPosition.x / boardRowSpacing),
+            Mathf.FloorToInt(worldPosition.z / boardColumnSpacing)
+        );
+    }
+
+    public static string GetPieceTypeString(PieceType type) {
+        switch (type)
+        {
+            case PieceType.Pawn:   return "♟";
+            case PieceType.Bishop: return "♝";
+            case PieceType.Knight: return "♞";
+            case PieceType.Rook:   return "♜";
+            case PieceType.Queen:  return "♛";
+            case PieceType.King:   return "♚";
+        }
+        return "";
+    }
 }

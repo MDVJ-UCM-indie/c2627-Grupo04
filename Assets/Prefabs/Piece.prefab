@@ -16,7 +16,7 @@ GameObject:
   - component: {fileID: 2117185338475910852}
   m_Layer: 0
   m_Name: Piece
-  m_TagString: Untagged
+  m_TagString: Piece
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -159,7 +159,11 @@ MonoBehaviour:
   position: {x: 0, y: 0}
   manager: {fileID: 0}
   board: {fileID: 0}
+  turn: {fileID: 0}
   meshCollider: {fileID: 2736776254772491312}
   meshFilter: {fileID: 982930534935231386}
   meshRenderer: {fileID: 959612872184830001}
+  movementAnimationPercent: 0.9
+  distanceThreshold: 0.05
   selected: 0
+  moving: 0

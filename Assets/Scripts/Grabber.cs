@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 using static UnityEngine.InputSystem.InputAction;
+using static Constants;
 
 public class Grabber : MonoBehaviour
 {
@@ -11,9 +12,7 @@ public class Grabber : MonoBehaviour
     [SerializeField]
     public GameObject cursor;
     [SerializeField]
-    public Board board;
-    [SerializeField]
-    public PlayerTurn turn;
+    public TurnManager turn;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -41,22 +40,22 @@ public class Grabber : MonoBehaviour
                 if (turn != null && !turn.CanGrab(piece)) return;
                 held = piece;
                 held.selected = true;
+                cursor.transform.position = BoardPositionToWorldPosition(piece.position, cursor.transform.position.y);
+                turn.ShowAvailableMovementVisuals();
             }
             else
             {
-                Vector2Int target = board.WorldPositionToBoardPosition(cursor.transform.position);
-                held.selected = false;
+                Vector2Int target = WorldPositionToBoardPosition(cursor.transform.position);
                 if (turn != null)
                 {
                     // Si el movimiento no es válido, la ficha vuelve a su casilla y no se gasta movimiento
-                    turn.TryMove(held, target);
+                    bool valid = turn.TryMove(held, target);
+                    if (valid)
+                    {
+                        cursor.SetActive(false);
+                        held = null;
+                    }
                 }
-                else
-                {
-                    held.position = target;
-                }
-                held = null;
-                cursor.SetActive(false);
             }
         }
     }
@@ -79,7 +78,7 @@ public class Grabber : MonoBehaviour
                 BoardCell cell = hit.transform.gameObject.GetComponent<BoardCell>();
                 if (cell != null)
                 {
-                    cursor.transform.position = board.BoardPositionToWorldPosition(cell.position, cursor.transform.position.y);
+                    cursor.transform.position = BoardPositionToWorldPosition(cell.position, cursor.transform.position.y);
                 }
             }
         }

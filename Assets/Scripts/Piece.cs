@@ -12,9 +12,11 @@ public class Piece : MonoBehaviour
     [SerializeField]
     public Vector2Int position;
     [SerializeField]
-    public PieceManager manager;
+    public PieceManager pieceManager;
     [SerializeField]
     public Board board;
+    [SerializeField]
+    public TurnManager turn;
     [SerializeField]
     public MeshCollider meshCollider;
     [SerializeField]
@@ -22,7 +24,16 @@ public class Piece : MonoBehaviour
     [SerializeField]
     public MeshRenderer meshRenderer;
     [SerializeField]
+    public float movementAnimationPercent = 0.9f;
+    [SerializeField]
+    public float distanceThreshold = 0.05f;
     public bool selected = false;
+    public bool moving = false;
+    private Vector2Int destination;
+    public Vector2Int Forward
+    {
+        get { return color == PieceColor.Black ? pieceManager.black_forward : pieceManager.white_forward; }
+    }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -32,7 +43,6 @@ public class Piece : MonoBehaviour
 
     void OnValidate(){
         ApplyAppearance();
-        UpdatePosition();
     }
 
     public void SetType(PieceType newType){
@@ -41,74 +51,48 @@ public class Piece : MonoBehaviour
     }
     
     void ApplyAppearance(){
-        
-        if (manager != null){
+        if (pieceManager != null){
             if (meshFilter != null && meshCollider != null){
                 Mesh mesh = null;
                 switch (type){
-                    case PieceType.Pawn:   mesh = manager.pawn_mesh;   break;
-                    case PieceType.Knight: mesh = manager.knight_mesh; break;
-                    case PieceType.Bishop: mesh = manager.bishop_mesh; break;
-                    case PieceType.Rook:   mesh = manager.rook_mesh;   break;
-                    case PieceType.Queen:  mesh = manager.queen_mesh;  break;
-                    case PieceType.King:   mesh = manager.king_mesh;   break;
+                    case PieceType.Pawn:   mesh = pieceManager.pawn_mesh;   break;
+                    case PieceType.Knight: mesh = pieceManager.knight_mesh; break;
+                    case PieceType.Bishop: mesh = pieceManager.bishop_mesh; break;
+                    case PieceType.Rook:   mesh = pieceManager.rook_mesh;   break;
+                    case PieceType.Queen:  mesh = pieceManager.queen_mesh;  break;
+                    case PieceType.King:   mesh = pieceManager.king_mesh;   break;
                 }
                 if (mesh != null){
-                    meshFilter.sharedMesh = mesh;
+                    meshFilter.mesh = mesh;
                     meshCollider.sharedMesh = mesh;
                 }
             }
             if (meshRenderer != null){
                 switch (color){
-                    case PieceColor.White: meshRenderer.sharedMaterial = manager.white_material; break;
-                    case PieceColor.Black: meshRenderer.sharedMaterial = manager.black_material; break;
+                    case PieceColor.White: meshRenderer.material = pieceManager.white_material; break;
+                    case PieceColor.Black: meshRenderer.material = pieceManager.black_material; break;
                 }
             }
         }
     }
-    /*
-    void OnValidate()
+
+    public bool CanMoveTo(Vector2Int coord)
     {
-        if (manager != null)
-        {
-            if (meshFilter != null && meshCollider != null)
-            {
-                switch (type) {
-                    case PieceType.Pawn:   { meshFilter.mesh = manager.pawn_mesh;   meshCollider.sharedMesh = manager.pawn_mesh; } break;
-                    case PieceType.Knight: { meshFilter.mesh = manager.knight_mesh; meshCollider.sharedMesh = manager.knight_mesh; } break;
-                    case PieceType.Bishop: { meshFilter.mesh = manager.bishop_mesh; meshCollider.sharedMesh = manager.bishop_mesh; } break;
-                    case PieceType.Rook:   { meshFilter.mesh = manager.rook_mesh;   meshCollider.sharedMesh = manager.rook_mesh; } break;
-                    case PieceType.Queen:  { meshFilter.mesh = manager.queen_mesh;  meshCollider.sharedMesh = manager.queen_mesh; } break;
-                    case PieceType.King:   { meshFilter.mesh = manager.king_mesh;   meshCollider.sharedMesh = manager.king_mesh; } break;
-                }
-            }
-            if (meshRenderer != null)
-            {
-                switch (color)
-                {
-                    case PieceColor.White: { meshRenderer.material = manager.white_material; } break;
-                    case PieceColor.Black: { meshRenderer.material = manager.black_material; } break;
-                }
-            }
-        }
-        UpdatePosition();
-    }
-    */
-    public bool CanMoveTo(Vector2Int destination)
-    {
-        if (board != null && !board.IsCellInsideBoard(destination)){
+        if (board != null && !board.IsCellInsideBoard(coord)){
             return false;
         }
-        Vector2Int diff = destination - position;
+        Vector2Int diff = coord - position;
         if (diff == Vector2Int.zero)
         {
             return false;
         }
-        Vector2Int forward = color == PieceColor.Black ? manager.black_forward : manager.white_forward;
         switch (type)
         {
             case PieceType.Pawn:
-                return diff == forward;
+                bool normalMove = diff == Forward;
+                bool firstMove = position.y == 1 && diff == 2 * Forward && board.matrix[position.x, position.y + Forward.y].piece == null;
+                bool capture = Math.Abs(diff.x) == 1 && diff.y == Forward.y && board.matrix[position.x, position.y + Forward.y].piece != null;
+                return normalMove || firstMove || capture;
             case PieceType.Knight:
                 return (Math.Abs(diff.x) == 1 && Math.Abs(diff.y) == 2) || (Math.Abs(diff.x) == 2 && Math.Abs(diff.y) == 1);
             case PieceType.Bishop:
@@ -123,24 +107,58 @@ public class Piece : MonoBehaviour
         Debug.Log("Invalid piece type '" + type.ToString() + "'.");
         return false;
     }
-    
-    public void UpdatePosition()
+
+    public void MoveTo(Vector2Int coord)
     {
         if (board != null)
         {
-            float y = selected ? 1f : 0f;
-            transform.position = board.BoardPositionToWorldPosition(position, y);
+            destination = coord;
+            selected = false;
+            moving = true;
+            turn.ClearAvailableMovementVisuals();
+
+            // Add possibly captured piece to inventory
+            Piece captured = board.matrix[coord.x, coord.y].piece;
+            if (captured != null)
+            {
+                if (captured == this)
+                {
+                    Debug.LogError("Capturing myself!!");
+                    return;
+                }
+                turn.AddToInventory(captured.type);
+                board.RemovePiece(coord);
+            }
+            board.Move(position, coord);
         }
     }
 
-    public void Move(Vector2Int destination)
+    void FixedUpdate()
     {
-        position = destination;
+        if (selected)
+        {
+            // Floating effect
+            float freq = 3f;
+            float height = 0.4f + 0.1f * Mathf.Sin(freq * Time.fixedTime);
+            transform.position = new Vector3(transform.position.x, height, transform.position.z);
+        }
+        if (moving)
+        {
+            Vector3 target = BoardPositionToWorldPosition(destination);
+            transform.position = movementAnimationPercent * transform.position + (1f - movementAnimationPercent) * target;
+            if (Vector3.Distance(transform.position, target) < distanceThreshold || selected)
+            {
+                moving = false;
+                transform.position = target;
+                position = destination;
+                turn.RefreshAvailableMoves();
+            }
+        }
     }
 
     // Update is called once per frame
     void Update()
     {
-        UpdatePosition();
+
     }
 }
