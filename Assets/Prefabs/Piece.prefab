@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 2736776254772491312}
   - component: {fileID: 7961855656617876443}
   - component: {fileID: 2117185338475910852}
+  - component: {fileID: 8545897201602772158}
   m_Layer: 0
   m_Name: Piece
   m_TagString: Piece
@@ -157,7 +158,7 @@ MonoBehaviour:
   type: 0
   color: 0
   position: {x: 0, y: 0}
-  manager: {fileID: 0}
+  pieceManager: {fileID: 0}
   board: {fileID: 0}
   turn: {fileID: 0}
   meshCollider: {fileID: 2736776254772491312}
@@ -167,3 +168,17 @@ MonoBehaviour:
   distanceThreshold: 0.05
   selected: 0
   moving: 0
+--- !u!114 &8545897201602772158
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6964074148992648925}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dff08acf34c996b43b381c6d2850390b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ToroidalRendering
+  meshRenderer: {fileID: 959612872184830001}
+  meshFilter: {fileID: 982930534935231386}

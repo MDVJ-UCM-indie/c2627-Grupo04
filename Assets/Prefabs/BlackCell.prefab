@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 5465880816909490965}
   - component: {fileID: 1840744054474904147}
   - component: {fileID: -9016551832151778661}
+  - component: {fileID: -6573250711854218613}
   m_Layer: 0
   m_Name: BlackCell
   m_TagString: Cell
@@ -126,8 +127,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 76bdd25988eafd841ac38584022ae68f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Cell
-  movementPlane: {fileID: 0}
-  selectionPlane: {fileID: 0}
   color: 1
   position: {x: 0, y: 0}
 --- !u!54 &-9016551832151778661
@@ -157,3 +156,17 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!114 &-6573250711854218613
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8095038783421644511}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dff08acf34c996b43b381c6d2850390b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ToroidalRendering
+  meshRenderer: {fileID: 6325163492996667933}
+  meshFilter: {fileID: 6091875627200414035}
