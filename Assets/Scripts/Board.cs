@@ -1,7 +1,7 @@
-    using System;
+using System;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Assertions;
-
 using static Constants;
 
 public struct BoardEntry
@@ -172,4 +172,44 @@ public class Board : MonoBehaviour
         }
     }
 
+    /*
+        Muestra por consola dos strings que representan el color de las celdas del tablero y las piezas sobre el tablero.
+    */
+    public void DebugBoard()
+    {
+        String cellString = "";
+        String piecesString = "";
+        for (int row = 0; row < numRows; ++row)
+        {
+            for (int col = 0; col < numColumns; ++col)
+            {
+                BoardEntry entry = matrix[row, col];
+                if (entry.cell == null)
+                {
+                    cellString += "    ";
+                }
+                else
+                {
+                    string cell = GetBoardCellString(entry.cell.color);
+                    cellString += cell;
+                    if (entry.piece == null)
+                    {
+                        piecesString += cell;
+                        continue;
+                    }
+                }
+                if (entry.piece == null)
+                {
+                    piecesString += "    ";
+                    continue;
+                }
+                piecesString += GetPieceTypeString(entry.piece.type, entry.piece.color);
+            }
+            cellString += "\n";
+            piecesString += "\n";
+        }
+
+        Debug.Log(cellString);
+        Debug.Log(piecesString);
+    }
 }
