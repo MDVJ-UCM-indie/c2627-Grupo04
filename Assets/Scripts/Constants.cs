@@ -35,4 +35,44 @@ public class Constants
         }
         return "";
     }
+    public static string GetPieceTypeString(PieceType type, PieceColor color) {
+        switch (color)
+        {
+            case PieceColor.Black:
+                switch (type)
+                {
+                    case PieceType.Pawn:   return "♟";
+                    case PieceType.Bishop: return "♝";
+                    case PieceType.Knight: return "♞";
+                    case PieceType.Rook:   return "♜";
+                    case PieceType.Queen:  return "♛";
+                    case PieceType.King:   return "♚";
+                }
+                break;
+            case PieceColor.White:
+                switch (type)
+                {
+                    case PieceType.Pawn:   return "♙";
+                    case PieceType.Bishop: return "♗";
+                    case PieceType.Knight: return "♘";
+                    case PieceType.Rook:   return "♖";
+                    case PieceType.Queen:  return "♕";
+                    case PieceType.King:   return "♔";
+                }
+                break;
+        }
+        return "";
+    }
+
+    public static string GetBoardCellString(BoardCellColor color)
+    {
+        switch (color)
+        {
+            case BoardCellColor.White:
+                return "□";
+            case BoardCellColor.Black:
+                return "■";
+        }
+        return "    ";
+    }
 }
