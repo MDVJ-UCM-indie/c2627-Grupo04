@@ -1,7 +1,7 @@
-using UnityEngine;
-using static Constants;
 using System;
+using UnityEngine;
 using UnityEngine.EventSystems;
+using static Constants;
 
 public class Piece : MonoBehaviour
 {
@@ -27,39 +27,48 @@ public class Piece : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
+
     }
 
-    void OnValidate(){
+    void OnValidate()
+    {
         ApplyAppearance();
         UpdatePosition();
     }
 
-    public void SetType(PieceType newType){
+    public void SetType(PieceType newType)
+    {
         type = newType;
         ApplyAppearance();
     }
-    
-    void ApplyAppearance(){
-        
-        if (manager != null){
-            if (meshFilter != null && meshCollider != null){
+
+    void ApplyAppearance()
+    {
+
+        if (manager != null)
+        {
+            if (meshFilter != null && meshCollider != null)
+            {
                 Mesh mesh = null;
-                switch (type){
-                    case PieceType.Pawn:   mesh = manager.pawn_mesh;   break;
+                switch (type)
+                {
+                    case PieceType.Pawn: mesh = manager.pawn_mesh; break;
                     case PieceType.Knight: mesh = manager.knight_mesh; break;
                     case PieceType.Bishop: mesh = manager.bishop_mesh; break;
-                    case PieceType.Rook:   mesh = manager.rook_mesh;   break;
-                    case PieceType.Queen:  mesh = manager.queen_mesh;  break;
-                    case PieceType.King:   mesh = manager.king_mesh;   break;
+                    case PieceType.Rook: mesh = manager.rook_mesh; break;
+                    case PieceType.Queen: mesh = manager.queen_mesh; break;
+                    case PieceType.King: mesh = manager.king_mesh; break;
                 }
-                if (mesh != null){
+                if (mesh != null)
+                {
                     meshFilter.sharedMesh = mesh;
                     meshCollider.sharedMesh = mesh;
                 }
             }
-            if (meshRenderer != null){
-                switch (color){
+            if (meshRenderer != null)
+            {
+                switch (color)
+                {
                     case PieceColor.White: meshRenderer.sharedMaterial = manager.white_material; break;
                     case PieceColor.Black: meshRenderer.sharedMaterial = manager.black_material; break;
                 }
@@ -96,7 +105,8 @@ public class Piece : MonoBehaviour
     */
     public bool CanMoveTo(Vector2Int destination)
     {
-        if (board != null && !board.IsCellInsideBoard(destination)){
+        if (board != null && !board.IsCellInsideBoard(destination))
+        {
             return false;
         }
         Vector2Int diff = destination - position;
@@ -123,7 +133,7 @@ public class Piece : MonoBehaviour
         Debug.Log("Invalid piece type '" + type.ToString() + "'.");
         return false;
     }
-    
+
     public void UpdatePosition()
     {
         if (board != null)

@@ -5,10 +5,8 @@ using static Constants;
 public class BoardCell : MonoBehaviour
 {
     [SerializeField] GameObject movementPlane, selectionPlane;
-    [SerializeField]
-    public BoardCellColor color;
-    [SerializeField]
-    public Vector2Int position;
+    [SerializeField] public BoardCellColor color;
+    [SerializeField] public Vector2Int position;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()

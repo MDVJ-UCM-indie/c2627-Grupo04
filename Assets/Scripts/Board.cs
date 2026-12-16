@@ -1,4 +1,5 @@
-    using System;
+using System;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Assertions;
 
@@ -7,6 +8,7 @@ using static Constants;
 public class Board : MonoBehaviour
 {
     [Header("Start Configuration")]
+    [SerializeField] bool generateBoard = false;
     [SerializeField, Range(1, 20)] int numRows = 8;
     [SerializeField, Range(1, 20)] int numColumns = 10;
     [SerializeField, Range(1f, 10f)] float boardRowSpacing = 1f, boardColumnSpacing = 1f;
@@ -26,6 +28,11 @@ public class Board : MonoBehaviour
     public int NumRows => numRows;
     public int NumColumns => numColumns;
 
+    public PieceType PieceToMove { get => pieceToMove; set => pieceToMove = value; }
+    public int MoveStartRow { get => moveStartRow; set => moveStartRow = value; }
+    public int MoveStartColumn { get => moveStartColumn; set => moveStartColumn = value; }
+    public bool MovementTesting { get => movementTesting; set => movementTesting = value; }
+
     /*private void OnValidate()
     {
         CreateBoard();
@@ -34,13 +41,23 @@ public class Board : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        CreateBoard();
+        if (generateBoard)
+            CreateBoard();
+        else
+        {
+            boardCellsMatrix = new GameObject[numRows, numColumns];
+            BoardCell[] cellList = FindObjectsByType<BoardCell>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+            foreach (BoardCell c in cellList)
+            {
+                boardCellsMatrix[c.position.x, c.position.y] = c.gameObject;
+            }
+        }
     }
 
     // Update is called once per frame
     void Update()
     {
-            if (!movementTesting) return;
+        if (!MovementTesting) return;
         ClearMovementBoard();
         ShowMovementOptions();
     }
@@ -92,7 +109,7 @@ public class Board : MonoBehaviour
         }
         return newCellColor;
     }
-     public void ShowMovementOptionsFor(Piece piece)
+    public void ShowMovementOptionsFor(Piece piece)
     {
         if (boardCellsMatrix == null) return;
 
@@ -114,6 +131,7 @@ public class Board : MonoBehaviour
             boardCellsMatrix[piece.position.x, piece.position.y].GetComponent<BoardCell>().SelectCell();
         }
     }
+
     public bool HasLegalMove(Piece piece)
     {
         for (int nrow = 0; nrow < numRows; nrow++)
@@ -128,10 +146,10 @@ public class Board : MonoBehaviour
 
     void ShowMovementOptions()
     {
-        Assert.IsTrue(moveStartRow < numRows, "ERROR: Piece starting row is not inside the board!");
-        Assert.IsTrue(moveStartColumn < numColumns, "ERROR: Piece starting column is not inside the board!");
+        Assert.IsTrue(MoveStartRow < numRows, "ERROR: Piece starting row is not inside the board!");
+        Assert.IsTrue(MoveStartColumn < numColumns, "ERROR: Piece starting column is not inside the board!");
 
-        switch (pieceToMove)
+        switch (PieceToMove)
         {
             case PieceType.Pawn: MovementPawn(); break;
             case PieceType.Knight: MovementKnight(); break;
@@ -142,16 +160,51 @@ public class Board : MonoBehaviour
         }
     }
 
+    public List<Vector2Int> GetMovementOptionsFor(Piece piece)
+    {
+        List<Vector2Int> resultList = new List<Vector2Int>();
+
+        if (boardCellsMatrix == null) return resultList;
+
+        for (int nrow = 0; nrow < numRows; nrow++)
+        {
+            for (int ncol = 0; ncol < numColumns; ncol++)
+            {
+
+                if (boardCellsMatrix[nrow, ncol] != null)
+                {
+                    bool canMove = false;
+                    Vector2Int destination = new Vector2Int(nrow, ncol);
+                    Vector2Int diff = destination - piece.position;
+                    switch (piece.type)
+                    {
+                        //case PieceType.Pawn: break;
+                        case PieceType.Knight: canMove = (Math.Abs(diff.x) == 1 && Math.Abs(diff.y) == 2) || (Math.Abs(diff.x) == 2 && Math.Abs(diff.y) == 1); break;
+                        case PieceType.Bishop: canMove = Math.Abs(diff.x) == Math.Abs(diff.y); break;
+                        case PieceType.Rook: canMove = Math.Abs(diff.x) == 0 || Math.Abs(diff.y) == 0; break;
+                        case PieceType.King: canMove = Math.Max(Math.Abs(diff.x), Math.Abs(diff.y)) == 1; break;
+                        case PieceType.Queen: canMove = Math.Abs(diff.x) == Math.Abs(diff.y) || Math.Abs(diff.x) == 0 || Math.Abs(diff.y) == 0; break;
+                    }
+                    if (canMove)
+                    {
+                        resultList.Add(new Vector2Int(nrow, ncol));
+                    }
+                }
+            }
+        }
+        return resultList;
+    }
+
     void MovementPawn()
     {
-        if (IsCellInsideBoard(moveStartRow + 1, moveStartColumn))
+        if (IsCellInsideBoard(MoveStartRow + 1, MoveStartColumn))
         {
             //Illuminate movement cells
-            boardCellsMatrix[moveStartRow + 1, moveStartColumn].GetComponent<BoardCell>().LightOnCell();
+            boardCellsMatrix[MoveStartRow + 1, MoveStartColumn]?.GetComponent<BoardCell>()?.LightOnCell();
         }
 
         //Select own cell
-        boardCellsMatrix[moveStartRow, moveStartColumn].GetComponent<BoardCell>().SelectCell();
+        boardCellsMatrix[MoveStartRow, MoveStartColumn].GetComponent<BoardCell>().SelectCell();
     }
 
     void MovementKing()
@@ -160,16 +213,16 @@ public class Board : MonoBehaviour
         {
             for (int ncol = 0; ncol < numColumns; ncol++)
             {
-                if (Math.Abs(ncol - moveStartColumn) <= 1 && Math.Abs(nrow - moveStartRow) <= 1)
+                if (Math.Abs(ncol - MoveStartColumn) <= 1 && Math.Abs(nrow - MoveStartRow) <= 1)
                 {
                     //Illuminate movement cells
-                    boardCellsMatrix[nrow, ncol].GetComponent<BoardCell>().LightOnCell();
+                    boardCellsMatrix[nrow, ncol]?.GetComponent<BoardCell>()?.LightOnCell();
                 }
             }
         }
 
         //Select own cell
-        boardCellsMatrix[moveStartRow, moveStartColumn].GetComponent<BoardCell>().SelectCell();
+        boardCellsMatrix[MoveStartRow, MoveStartColumn].GetComponent<BoardCell>().SelectCell();
     }
 
     void MovementRook()
@@ -178,16 +231,16 @@ public class Board : MonoBehaviour
         {
             for (int ncol = 0; ncol < numColumns; ncol++)
             {
-                if (ncol == moveStartColumn || nrow == moveStartRow)
+                if (ncol == MoveStartColumn || nrow == MoveStartRow)
                 {
                     //Illuminate movement cells
-                    boardCellsMatrix[nrow, ncol].GetComponent<BoardCell>().LightOnCell();
+                    boardCellsMatrix[nrow, ncol]?.GetComponent<BoardCell>()?.LightOnCell();
                 }
             }
         }
 
         //Select own cell
-        boardCellsMatrix[moveStartRow, moveStartColumn].GetComponent<BoardCell>().SelectCell();
+        boardCellsMatrix[MoveStartRow, MoveStartColumn].GetComponent<BoardCell>().SelectCell();
     }
 
     void MovementBishop()
@@ -196,18 +249,18 @@ public class Board : MonoBehaviour
         {
             for (int ncol = 0; ncol < numColumns; ncol++)
             {
-                int targetRow = moveStartRow + ncol - moveStartColumn;
+                int targetRow = MoveStartRow + ncol - MoveStartColumn;
 
-                if (nrow == targetRow || nrow + ncol == moveStartRow + moveStartColumn)
+                if (nrow == targetRow || nrow + ncol == MoveStartRow + MoveStartColumn)
                 {
                     //Illuminate movement cells
-                    boardCellsMatrix[nrow, ncol].GetComponent<BoardCell>().LightOnCell();
+                    boardCellsMatrix[nrow, ncol]?.GetComponent<BoardCell>()?.LightOnCell();
                 }
             }
         }
 
         //Select own cell
-        boardCellsMatrix[moveStartRow, moveStartColumn].GetComponent<BoardCell>().SelectCell();
+        boardCellsMatrix[MoveStartRow, MoveStartColumn].GetComponent<BoardCell>().SelectCell();
     }
 
     void MovementQueen()
@@ -222,17 +275,17 @@ public class Board : MonoBehaviour
         {
             for (int ncol = 0; ncol < numColumns; ncol++)
             {
-                if (Math.Abs(ncol - moveStartColumn) == 1 && Math.Abs(nrow - moveStartRow) == 2 ||
-                    Math.Abs(ncol - moveStartColumn) == 2 && Math.Abs(nrow - moveStartRow) == 1)
+                if (Math.Abs(ncol - MoveStartColumn) == 1 && Math.Abs(nrow - MoveStartRow) == 2 ||
+                    Math.Abs(ncol - MoveStartColumn) == 2 && Math.Abs(nrow - MoveStartRow) == 1)
                 {
                     //Illuminate movement cells
-                    boardCellsMatrix[nrow, ncol].GetComponent<BoardCell>().LightOnCell();
+                    boardCellsMatrix[nrow, ncol]?.GetComponent<BoardCell>()?.LightOnCell();
                 }
             }
         }
 
         //Select own cell
-        boardCellsMatrix[moveStartRow, moveStartColumn].GetComponent<BoardCell>().SelectCell();
+        boardCellsMatrix[MoveStartRow, MoveStartColumn].GetComponent<BoardCell>().SelectCell();
     }
 
     public bool IsCellInsideBoard(int row, int column)
@@ -240,7 +293,8 @@ public class Board : MonoBehaviour
         return row >= 0 && row < numRows && column >= 0 && column < numColumns;
     }
 
-    public bool IsCellInsideBoard (Vector2Int cell){
+    public bool IsCellInsideBoard(Vector2Int cell)
+    {
         return IsCellInsideBoard(cell.x, cell.y);
     }
 
@@ -250,7 +304,7 @@ public class Board : MonoBehaviour
         {
             for (int ncol = 0; ncol < numColumns; ncol++)
             {
-                boardCellsMatrix[nrow, ncol].GetComponent<BoardCell>().ResetCell();
+                boardCellsMatrix[nrow, ncol]?.GetComponent<BoardCell>()?.ResetCell();
             }
         }
     }
@@ -266,5 +320,10 @@ public class Board : MonoBehaviour
             Mathf.FloorToInt(world_position.x / boardRowSpacing - 0.5f),
             Mathf.FloorToInt(world_position.z / boardColumnSpacing - 0.5f)
         );
+    }
+
+    public BoardCell GetCellAt(Vector2Int position)
+    {
+        return boardCellsMatrix[position.x, position.y]?.GetComponent<BoardCell>();
     }
 }

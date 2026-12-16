@@ -8,4 +8,5 @@ public class Constants
     public enum PowerupType { }
     public enum BoardCellType { Normal, Obstacle, Powerup }
     public enum SceneNames { Board, Boss }
+    public enum BossTurnStates { Start, Placing, PlayerTurn, BossTurn, EndCheck, End }
 }
