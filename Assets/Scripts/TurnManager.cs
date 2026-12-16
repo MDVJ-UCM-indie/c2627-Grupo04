@@ -10,14 +10,27 @@ public class TurnManager : MonoBehaviour
     [SerializeField] DiceRoller roller;
     [SerializeField] Piece playerPiece;
     [SerializeField] Board board;
+    [SerializeField] DiceUIView uiView;
     [SerializeField] public List<Vector2Int> availableMoves;
     [SerializeField] public GameObject availableMoveSquare;
     private List<GameObject> availableMoveSquares;
     [SerializeField] public GameObject selectedPieceSquare;
     [SerializeField] public TMP_Text inventoryText;
+    [SerializeField] public TMP_Text remainingMovesText;
     public List<PieceType> inventory;
 
-    public int MovesRemaining { get; private set; }
+    private int _remainingMoves;
+    public int MovesRemaining {
+        get => _remainingMoves;
+        private set
+        {
+            _remainingMoves = value;
+            if (remainingMovesText != null)
+            {
+                remainingMovesText.text = _remainingMoves.ToString();
+            }
+        }
+    }
     public event Action<int> OnMovesChanged;
 
     void OnEnable(){
@@ -36,6 +49,10 @@ public class TurnManager : MonoBehaviour
         if (inventoryText != null)
         {
             inventoryText.text = "";
+        }
+        if (remainingMovesText != null)
+        {
+            remainingMovesText.text = "";
         }
     }
 
@@ -56,8 +73,24 @@ public class TurnManager : MonoBehaviour
             Debug.Log($"Movimiento no válido a {target}.");
             return false;
         }
-        piece.MoveTo(target);
+        piece.StartMovement(target);
+        ClearAvailableMovementVisuals();
+        
         MovesRemaining--;
+        if (MovesRemaining > 0)
+        {
+            RefreshAvailableMoves();
+        }
+        else
+        {
+            availableMoves.Clear();
+            uiView.Clear();
+            roller.CanRoll = true;
+            if (uiView != null)
+            {
+                uiView.Clear();
+            }
+        }
         return true;
     }
 
@@ -188,9 +221,6 @@ public class TurnManager : MonoBehaviour
             Debug.Log("No quedan movimientos legales: fin del turno.");
             MovesRemaining = 0;
         }
-
-        roller.CanRoll = MovesRemaining == 0;
-        OnMovesChanged?.Invoke(MovesRemaining);
     }
 
     public void ShowAvailableMovementVisuals()

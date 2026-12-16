@@ -26,11 +26,15 @@ public class DiceUIView : MonoBehaviour
         rollButton.onClick.RemoveListener(OnRollClicked);
     }
 
-    private void Start()
+    public void Clear()
     {
         pieceText.text = "";
         movesText.text = "";
+    }
 
+    private void Start()
+    {
+        Clear();
         if (rollOnStart) roller.Roll();
     }
 

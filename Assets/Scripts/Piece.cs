@@ -108,14 +108,13 @@ public class Piece : MonoBehaviour
         return false;
     }
 
-    public void MoveTo(Vector2Int coord)
+    public void StartMovement(Vector2Int coord)
     {
         if (board != null)
         {
             destination = coord;
             selected = false;
             moving = true;
-            turn.ClearAvailableMovementVisuals();
 
             // Add possibly captured piece to inventory
             Piece captured = board.matrix[coord.x, coord.y].piece;
@@ -130,7 +129,14 @@ public class Piece : MonoBehaviour
                 board.RemovePiece(coord);
             }
             board.Move(position, coord);
+            position = destination;
         }
+    }
+
+    public void FinishMovement()
+    {
+        moving = false;
+        transform.position = BoardPositionToWorldPosition(destination);
     }
 
     void FixedUpdate()
@@ -146,12 +152,9 @@ public class Piece : MonoBehaviour
         {
             Vector3 target = BoardPositionToWorldPosition(destination);
             transform.position = movementAnimationPercent * transform.position + (1f - movementAnimationPercent) * target;
-            if (Vector3.Distance(transform.position, target) < distanceThreshold || selected)
+            if (Vector3.Distance(transform.position, target) < distanceThreshold)
             {
-                moving = false;
-                transform.position = target;
-                position = destination;
-                turn.RefreshAvailableMoves();
+                FinishMovement();
             }
         }
     }

@@ -263,9 +263,45 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5406356168555521651, guid: 46720129343bf474e89751adb1ae2fea, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5406356168555521651, guid: 46720129343bf474e89751adb1ae2fea, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5406356168555521651, guid: 46720129343bf474e89751adb1ae2fea, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5406356168555521651, guid: 46720129343bf474e89751adb1ae2fea, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5694535130948251390, guid: 46720129343bf474e89751adb1ae2fea, type: 3}
+      propertyPath: turn
+      value: 
+      objectReference: {fileID: 1503712381}
     - target: {fileID: 6313526956482320265, guid: 46720129343bf474e89751adb1ae2fea, type: 3}
       propertyPath: m_Name
       value: --DADOS--
+      objectReference: {fileID: 0}
+    - target: {fileID: 7521602122163791150, guid: 46720129343bf474e89751adb1ae2fea, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7521602122163791150, guid: 46720129343bf474e89751adb1ae2fea, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7521602122163791150, guid: 46720129343bf474e89751adb1ae2fea, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7521602122163791150, guid: 46720129343bf474e89751adb1ae2fea, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8623652153961033310, guid: 46720129343bf474e89751adb1ae2fea, type: 3}
       propertyPath: board

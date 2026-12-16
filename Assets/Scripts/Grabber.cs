@@ -41,6 +41,10 @@ public class Grabber : MonoBehaviour
                 held = piece;
                 held.selected = true;
                 cursor.transform.position = BoardPositionToWorldPosition(piece.position, cursor.transform.position.y);
+                if (held.moving)
+                {
+                    held.FinishMovement();
+                }
                 turn.ShowAvailableMovementVisuals();
             }
             else
