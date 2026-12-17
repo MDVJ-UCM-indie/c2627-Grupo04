@@ -1705,7 +1705,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 88c91d9ffb82a1244ab0f2e1888fbb7c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InventoryManager
-  pieceList: 020000000200000004000000
+  pieceList: 00000000020000000200000001000000
   genericPieceGO: {fileID: 6964074148992648925, guid: 93f6d0c9b6466ce48905f92af28c6717, type: 3}
   modelPosition: {fileID: 1082212817}
   playerPieces: {fileID: 375711368}
