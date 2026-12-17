@@ -8,6 +8,7 @@ public class Constants
     public enum PowerupType { }
     public enum BoardCellType { Normal, Obstacle, Powerup }
     public enum SceneNames { Board, Boss }
+    public enum BossTurnStates { Start, Placing, PlayerTurn, BossTurn, EndCheck, End }
     public static float boardRowSpacing = 1f, boardColumnSpacing = 1f;
 
     public static Vector3 BoardPositionToWorldPosition(Vector2Int boardPosition, float y = 0f)

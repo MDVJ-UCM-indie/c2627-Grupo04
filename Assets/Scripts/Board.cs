@@ -13,24 +13,30 @@ public struct BoardEntry
 public class Board : MonoBehaviour
 {
     [Header("Start Configuration")]
+    [SerializeField] bool generateBoard = false;
     [SerializeField, Range(1, 20)] int numRows = 8;
     [SerializeField, Range(1, 20)] int numColumns = 8;
-    // [SerializeField, Range(1f, 10f)] float boardRowSpacing = 1f, boardColumnSpacing = 1f;
-    // [SerializeField] BoardCellColor boardCellStartingColor = BoardCellColor.Black;
+    [SerializeField, Range(1f, 10f)] float boardRowSpacing = 1f, boardColumnSpacing = 1f;
+    [SerializeField] BoardCellColor boardCellStartingColor = BoardCellColor.Black;
 
-    // [Header("Cells GO")]
-    // [SerializeField] GameObject whiteCellGO;
-    // [SerializeField] GameObject blackCellGO;
+    [Header("Cells GO")]
+    [SerializeField] GameObject whiteCellGO;
+    [SerializeField] GameObject blackCellGO;
 
-    // [Header("Movement Testing")]
-    // [SerializeField] bool movementTesting = false;
-    // [SerializeField] PieceType pieceToMove = PieceType.Pawn;
-    // [SerializeField, Range(0, 19)] int moveStartRow = 8, moveStartColumn = 10;
+    [Header("Movement")]
+    [SerializeField] bool movementTesting = false;
+    [SerializeField, Range(0, 19)] int moveStartRow = 8, moveStartColumn = 10;
+    [SerializeField] PieceType pieceToMove = PieceType.Pawn;
 
     public BoardEntry[,] matrix;
 
-    // public int NumRows => numRows;
-    // public int NumColumns => numColumns;
+    public int NumRows => numRows;
+    public int NumColumns => numColumns;
+
+    public PieceType PieceToMove { get => pieceToMove; set => pieceToMove = value; }
+    public int MoveStartRow { get => moveStartRow; set => moveStartRow = value; }
+    public int MoveStartColumn { get => moveStartColumn; set => moveStartColumn = value; }
+    public bool MovementTesting { get => movementTesting; set => movementTesting = value; }
 
     /*private void OnValidate()
     {
@@ -40,8 +46,8 @@ public class Board : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        //CreateBoard();
         matrix = new BoardEntry[numRows, numColumns];
+        // CreateBoard();
         GameObject[] cells = GameObject.FindGameObjectsWithTag("Cell");
         foreach (GameObject cellObj in cells)
         {
@@ -76,61 +82,95 @@ public class Board : MonoBehaviour
         
     }
 
-    // void CreateBoard()
-    // {
-    //     BoardCellColor currentCellColor = boardCellStartingColor;
-    //     BoardCellColor rowStartingColor;
-    //     GameObject currentCellGO;
-    //     Vector3 boardCellSpacing = new Vector3(boardRowSpacing, 0, boardColumnSpacing);
-    //     boardCellsMatrix = new GameObject[numRows, numColumns];
+    void CreateBoard()
+    {
+        BoardCellColor currentCellColor = boardCellStartingColor;
+        BoardCellColor rowStartingColor;
+        GameObject currentCellGO;
+        Vector3 boardCellSpacing = new Vector3(boardRowSpacing, 0, boardColumnSpacing);
 
-    //     for (int nrow = 0; nrow < numRows; nrow++)
-    //     {
-    //         GameObject rowGO = new GameObject();
-    //         rowGO.name = "Row" + nrow;
-    //         rowGO.transform.parent = transform;
-    //         rowStartingColor = currentCellColor;
-    //         for (int ncol = 0; ncol < numColumns; ncol++)
-    //         {
-    //             switch (currentCellColor)
-    //             {
-    //                 case BoardCellColor.Black: currentCellGO = blackCellGO; break;
-    //                 case BoardCellColor.White: currentCellGO = whiteCellGO; break;
-    //                 default: currentCellGO = blackCellGO; break;
-    //             }
-    //             Vector3 pos = BoardPositionToWorldPosition(new Vector2Int(nrow, ncol), -0.5f);
-    //             GameObject cellGO = Instantiate(currentCellGO, pos, Quaternion.identity, rowGO.transform);
-    //             cellGO.name = $"Cell[{nrow},{ncol}]";
-    //             BoardCell cellComponent = cellGO.GetComponent<BoardCell>();
-    //             cellComponent.color = currentCellColor;
-    //             cellComponent.position = new Vector2Int(nrow, ncol);
-    //             boardCellsMatrix[nrow, ncol] = cellGO;
-    //             currentCellColor = NextCellColor(currentCellColor);
-    //         }
-    //         currentCellColor = NextCellColor(rowStartingColor);
-    //     }
-    // }
+        for (int nrow = 0; nrow < numRows; nrow++)
+        {
+            GameObject rowGO = new GameObject();
+            rowGO.name = "Row" + nrow;
+            rowGO.transform.parent = transform;
+            rowStartingColor = currentCellColor;
+            for (int ncol = 0; ncol < numColumns; ncol++)
+            {
+                switch (currentCellColor)
+                {
+                    case BoardCellColor.Black: currentCellGO = blackCellGO; break;
+                    case BoardCellColor.White: currentCellGO = whiteCellGO; break;
+                    default: currentCellGO = blackCellGO; break;
+                }
+                Vector3 pos = BoardPositionToWorldPosition(new Vector2Int(nrow, ncol), -0.5f);
+                GameObject cellGO = Instantiate(currentCellGO, pos, Quaternion.identity, rowGO.transform);
+                cellGO.name = $"Cell[{nrow},{ncol}]";
+                BoardCell cellComponent = cellGO.GetComponent<BoardCell>();
+                cellComponent.color = currentCellColor;
+                cellComponent.position = new Vector2Int(nrow, ncol);
+                matrix[nrow, ncol].cell = cellComponent;
+                currentCellColor = NextCellColor(currentCellColor);
+            }
+            currentCellColor = NextCellColor(rowStartingColor);
+        }
+    }
 
-    // BoardCellColor NextCellColor(BoardCellColor currentCellColor)
-    // {
-    //     //int numValues = Enum.GetNames(typeof(BoardCellColor)).Length;
-    //     BoardCellColor newCellColor;
-    //     switch (currentCellColor)
-    //     {
-    //         case BoardCellColor.Black: newCellColor = BoardCellColor.White; break;
-    //         case BoardCellColor.White: newCellColor = BoardCellColor.Black; break;
-    //         default: newCellColor = BoardCellColor.Black; break;
-    //     }
-    //     return newCellColor;
-    // }
+    BoardCellColor NextCellColor(BoardCellColor currentCellColor)
+    {
+        BoardCellColor newCellColor;
+        switch (currentCellColor)
+        {
+            case BoardCellColor.Black: newCellColor = BoardCellColor.White; break;
+            case BoardCellColor.White: newCellColor = BoardCellColor.Black; break;
+            default: newCellColor = BoardCellColor.Black; break;
+        }
+        return newCellColor;
+    }
 
     public bool IsCellInsideBoard(int row, int column)
     {
         return row >= 0 && row < numRows && column >= 0 && column < numColumns;
     }
 
-    public bool IsCellInsideBoard (Vector2Int cell){
+    public bool IsCellInsideBoard(Vector2Int cell)
+    {
         return IsCellInsideBoard(cell.x, cell.y);
+    }
+
+    public List<Vector2Int> GetMovementOptionsFor(Piece piece)
+    {
+        List<Vector2Int> resultList = new List<Vector2Int>();
+
+        if (matrix == null) return resultList;
+
+        for (int nrow = 0; nrow < numRows; nrow++)
+        {
+            for (int ncol = 0; ncol < numColumns; ncol++)
+            {
+
+                if (matrix[nrow, ncol].cell != null)
+                {
+                    bool canMove = false;
+                    Vector2Int destination = new Vector2Int(nrow, ncol);
+                    Vector2Int diff = destination - piece.position;
+                    switch (piece.type)
+                    {
+                        //case PieceType.Pawn: break;
+                        case PieceType.Knight: canMove = (Math.Abs(diff.x) == 1 && Math.Abs(diff.y) == 2) || (Math.Abs(diff.x) == 2 && Math.Abs(diff.y) == 1); break;
+                        case PieceType.Bishop: canMove = Math.Abs(diff.x) == Math.Abs(diff.y); break;
+                        case PieceType.Rook: canMove = Math.Abs(diff.x) == 0 || Math.Abs(diff.y) == 0; break;
+                        case PieceType.King: canMove = Math.Max(Math.Abs(diff.x), Math.Abs(diff.y)) == 1; break;
+                        case PieceType.Queen: canMove = Math.Abs(diff.x) == Math.Abs(diff.y) || Math.Abs(diff.x) == 0 || Math.Abs(diff.y) == 0; break;
+                    }
+                    if (canMove)
+                    {
+                        resultList.Add(new Vector2Int(nrow, ncol));
+                    }
+                }
+            }
+        }
+        return resultList;
     }
 
     public void Move(Vector2Int origin, Vector2Int destination)
@@ -172,6 +212,7 @@ public class Board : MonoBehaviour
         }
     }
 
+    [ContextMenu("Log board")]
     /*
         Muestra por consola dos strings que representan el color de las celdas del tablero y las piezas sobre el tablero.
     */

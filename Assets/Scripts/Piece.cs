@@ -1,7 +1,7 @@
-using UnityEngine;
-using static Constants;
 using System;
+using UnityEngine;
 using UnityEngine.EventSystems;
+using static Constants;
 
 public class Piece : MonoBehaviour
 {
@@ -38,39 +38,48 @@ public class Piece : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
+
     }
 
-    void OnValidate(){
+    void OnValidate()
+    {
         ApplyAppearance();
     }
 
-    public void SetType(PieceType newType){
+    public void SetType(PieceType newType)
+    {
         type = newType;
         ApplyAppearance();
     }
-    
-    void ApplyAppearance(){
-        if (pieceManager != null){
-            if (meshFilter != null && meshCollider != null){
+
+    void ApplyAppearance()
+    {
+        if (pieceManager != null)
+        {
+            if (meshFilter != null && meshCollider != null)
+            {
                 Mesh mesh = null;
-                switch (type){
-                    case PieceType.Pawn:   mesh = pieceManager.pawn_mesh;   break;
+                switch (type)
+                {
+                    case PieceType.Pawn: mesh = pieceManager.pawn_mesh; break;
                     case PieceType.Knight: mesh = pieceManager.knight_mesh; break;
                     case PieceType.Bishop: mesh = pieceManager.bishop_mesh; break;
-                    case PieceType.Rook:   mesh = pieceManager.rook_mesh;   break;
-                    case PieceType.Queen:  mesh = pieceManager.queen_mesh;  break;
-                    case PieceType.King:   mesh = pieceManager.king_mesh;   break;
+                    case PieceType.Rook: mesh = pieceManager.rook_mesh; break;
+                    case PieceType.Queen: mesh = pieceManager.queen_mesh; break;
+                    case PieceType.King: mesh = pieceManager.king_mesh; break;
                 }
-                if (mesh != null){
-                    meshFilter.mesh = mesh;
+                if (mesh != null)
+                {
+                    meshFilter.sharedMesh = mesh;
                     meshCollider.sharedMesh = mesh;
                 }
             }
-            if (meshRenderer != null){
-                switch (color){
-                    case PieceColor.White: meshRenderer.material = pieceManager.white_material; break;
-                    case PieceColor.Black: meshRenderer.material = pieceManager.black_material; break;
+            if (meshRenderer != null)
+            {
+                switch (color)
+                {
+                    case PieceColor.White: meshRenderer.sharedMaterial = pieceManager.white_material; break;
+                    case PieceColor.Black: meshRenderer.sharedMaterial = pieceManager.black_material; break;
                 }
             }
         }
