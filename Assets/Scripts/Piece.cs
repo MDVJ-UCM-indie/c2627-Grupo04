@@ -18,8 +18,6 @@ public class Piece : MonoBehaviour
     [SerializeField]
     public TurnManager turn;
     [SerializeField]
-    public MeshCollider meshCollider;
-    [SerializeField]
     public MeshFilter meshFilter;
     [SerializeField]
     public MeshRenderer meshRenderer;
@@ -56,7 +54,7 @@ public class Piece : MonoBehaviour
     {
         if (pieceManager != null)
         {
-            if (meshFilter != null && meshCollider != null)
+            if (meshFilter != null)
             {
                 Mesh mesh = null;
                 switch (type)
@@ -71,7 +69,6 @@ public class Piece : MonoBehaviour
                 if (mesh != null)
                 {
                     meshFilter.sharedMesh = mesh;
-                    meshCollider.sharedMesh = mesh;
                 }
             }
             if (meshRenderer != null)
