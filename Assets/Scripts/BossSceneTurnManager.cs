@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 using static Constants;
 
@@ -131,7 +132,7 @@ public class BossSceneTurnManager : MonoBehaviour
                     pieceToMove.GetComponent<Piece>().position = cell.position;
                     ResolveTakeConflicts(cell.position);
                     pieceToMove = null;
-                    board.ClearMovementBoard();
+                    //board.ClearMovementBoard();
                     board.MovementTesting = false;
                     placingPiece = false;
                     NextTurnState();
@@ -285,10 +286,14 @@ public class BossSceneTurnManager : MonoBehaviour
     void FireScreenRay()
     {
         raycastGO = null;
-        Ray cameraRay = Camera.main.ScreenPointToRay(Input.mousePosition);
+        Mouse mouse = Mouse.current;
+        if (mouse == null) return;
+
+        Ray cameraRay = cam.ScreenPointToRay(mouse.position.ReadValue());
+        Debug.DrawRay(cameraRay.origin, 100 * cameraRay.direction, Color.red, 10);
         if (Physics.Raycast(cameraRay, out RaycastHit hitObject))
         {
-            //Debug.Log(hitObject.collider.gameObject.name);
+            Debug.Log(hitObject.collider.gameObject.name);
             raycastGO = hitObject.collider.gameObject;
         }
     }

@@ -28,7 +28,7 @@ public class InventoryManager : MonoBehaviour
         if (pieceList.Count > 0)
         {
             selectedPiece = Instantiate(genericPieceGO, modelPosition.position, Quaternion.identity, playerPieces);
-            selectedPiece.GetComponent<Piece>().manager = pieceManager;
+            selectedPiece.GetComponent<Piece>().pieceManager = pieceManager;
             selectedPiece.GetComponent<Piece>().SetType(pieceList[0]);
             pieceList.RemoveAt(0);
             return selectedPiece;

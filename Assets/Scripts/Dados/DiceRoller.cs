@@ -1,12 +1,13 @@
 using System;
 using UnityEngine;
+using static Constants;
 
 public readonly struct DiceResult
 {
-    public readonly Constants.PieceType PieceType;
+    public readonly PieceType PieceType;
     public readonly int Moves;
 
-    public DiceResult(Constants.PieceType pieceType, int moves)
+    public DiceResult(PieceType pieceType, int moves)
     {
         PieceType = pieceType;
         Moves = moves;
@@ -20,6 +21,11 @@ public class DiceRoller : MonoBehaviour
     [Header("Configuración")]
     [Tooltip("Caras del dado de movimientos (1..N)")]
     [SerializeField] private int movesDiceFaces = 6;
+
+    [Header("Cheating")]
+    [SerializeField] public bool cheat;
+    [SerializeField] public PieceType cheatType;
+    [SerializeField] public int cheatMoves;
 
     //Se dispara al empezar una tirada (aún sin resultado)
     public event Action OnRollStarted;
@@ -49,9 +55,14 @@ public class DiceRoller : MonoBehaviour
     //Genera un resultado aleatorio sin anunciarlo
     public DiceResult GenerateResult()
     {
+        if (cheat)
+        {
+            return new DiceResult(cheatType, cheatMoves);
+        }
+        
         // Dado 1: un valor por cada PieceType
-        var pieceCount = Enum.GetValues(typeof(Constants.PieceType)).Length;
-        var pieceType = (Constants.PieceType)UnityEngine.Random.Range(0, pieceCount);
+        var pieceCount = Enum.GetValues(typeof(PieceType)).Length;
+        var pieceType = (PieceType)UnityEngine.Random.Range(0, pieceCount);
 
         // Dado 2: de 1 a movesDiceFaces (el máximo de Range con int es exclusivo, es decir, no añade el último, por ello el +1)
         var moves = UnityEngine.Random.Range(1, movesDiceFaces + 1);
