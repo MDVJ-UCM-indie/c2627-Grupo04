@@ -95,9 +95,10 @@ public class Piece : MonoBehaviour
         switch (type)
         {
             case PieceType.Pawn:
-                bool normalMove = diff == Forward;
-                bool firstMove = position.y == 1 && diff == 2 * Forward && board.matrix[position.x, position.y + Forward.y].piece == null;
-                bool capture = Math.Abs(diff.x) == 1 && diff.y == Forward.y && board.matrix[position.x, position.y + Forward.y].piece != null;
+                bool noPieceAhead = board.matrix[position.x, position.y + Forward.y].piece == null;
+                bool normalMove = diff == Forward && noPieceAhead;
+                bool firstMove = position.y == 1 && diff == 2 * Forward && noPieceAhead;
+                bool capture = Math.Abs(diff.x) == 1 && diff.y == Forward.y && board.matrix[coord.x, coord.y].piece != null;
                 return normalMove || firstMove || capture;
             case PieceType.Knight:
                 return (Math.Abs(diff.x) == 1 && Math.Abs(diff.y) == 2) || (Math.Abs(diff.x) == 2 && Math.Abs(diff.y) == 1);

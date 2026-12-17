@@ -127,6 +127,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 26602290808207675, guid: 46720129343bf474e89751adb1ae2fea, type: 3}
+      propertyPath: cheat
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 26602290808207675, guid: 46720129343bf474e89751adb1ae2fea, type: 3}
+      propertyPath: cheatMoves
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 416126456945002867, guid: 46720129343bf474e89751adb1ae2fea, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
