@@ -1540,6 +1540,10 @@ PrefabInstance:
       propertyPath: turn
       value: 
       objectReference: {fileID: 1503712381}
+    - target: {fileID: 828502373817729934, guid: 79183da628129bd4f90c632a33270ded, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2913580492387392683, guid: 79183da628129bd4f90c632a33270ded, type: 3}
       propertyPath: turn
       value: 
@@ -1604,6 +1608,10 @@ PrefabInstance:
       propertyPath: turn
       value: 
       objectReference: {fileID: 1503712381}
+    - target: {fileID: 8754518994660556979, guid: 79183da628129bd4f90c632a33270ded, type: 3}
+      propertyPath: moveStartColumn
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 8779539670984121386, guid: 79183da628129bd4f90c632a33270ded, type: 3}
       propertyPath: turn
       value: 

@@ -17,8 +17,6 @@ public class BossSceneTurnManager : MonoBehaviour
     [SerializeField] InventoryManager inventoryManager;
     [SerializeField] GameObject endPanelGO;
     [SerializeField] TMP_Text endText;
-    [SerializeField] GameObject playerHalfBoardPanelGO;
-    List<GameObject> playerHalfBoardPanels;
     bool placingPiece = false;
     bool isGameOver = false;
     GameObject pieceToMove = null;
@@ -26,7 +24,7 @@ public class BossSceneTurnManager : MonoBehaviour
 
 
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    // Start is called on-ce before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         turnState = BossTurnStates.Start;
@@ -38,7 +36,6 @@ public class BossSceneTurnManager : MonoBehaviour
         {
             playerPiecesList.Add(playerPiecesRootGO.transform.GetChild(i).gameObject);
         }
-        playerHalfBoardPanels = new List<GameObject> {};
     }
 
     // Update is called once per frame
@@ -66,25 +63,6 @@ public class BossSceneTurnManager : MonoBehaviour
         NextTurnState();
     }
 
-    public void SelectCellForPlacing()
-    {
-        if (placingPiece)
-        {
-            FireScreenRay();
-            BoardCell cell = raycastGO?.GetComponent<BoardCell>();
-            if (cell != null)
-            {
-                Vector3 piecePos = cell.transform.position + new Vector3(0f, 0.5f, 0f);
-                pieceToMove.transform.position = piecePos;
-                pieceToMove.GetComponent<Piece>().position = cell.position;
-                pieceToMove.GetComponent<Piece>().board = board;
-                playerPiecesList.Add(pieceToMove);
-                pieceToMove = null;
-                placingPiece = false;
-            }
-        }
-    }
-
     private void TurnStatePlacing()
     {
         if (!placingPiece)
@@ -102,11 +80,20 @@ public class BossSceneTurnManager : MonoBehaviour
         }
         else
         {
-            FireScreenRay();
-            BoardCell cell = raycastGO?.GetComponent<BoardCell>();
-            if (cell != null)
+            if (Input.GetMouseButtonDown(0))
             {
-                cursor.transform.position = BoardPositionToWorldPosition(cell.position, 0.01f);
+                FireScreenRay();
+                BoardCell cell = raycastGO?.GetComponent<BoardCell>();
+                if (cell != null)
+                {
+                    Vector3 piecePos = cell.transform.position + new Vector3(0f, 0.5f, 0f);
+                    pieceToMove.transform.position = piecePos;
+                    pieceToMove.GetComponent<Piece>().position = cell.position;
+                    pieceToMove.GetComponent<Piece>().board = board;
+                    playerPiecesList.Add(pieceToMove);
+                    pieceToMove = null;
+                    placingPiece = false;
+                }
             }
         }
     }
@@ -145,7 +132,7 @@ public class BossSceneTurnManager : MonoBehaviour
                     pieceToMove.GetComponent<Piece>().position = cell.position;
                     ResolveTakeConflicts(cell.position);
                     pieceToMove = null;
-                    // board.ClearMovementBoard();
+                    //board.ClearMovementBoard();
                     board.MovementTesting = false;
                     placingPiece = false;
                     NextTurnState();
@@ -213,17 +200,15 @@ public class BossSceneTurnManager : MonoBehaviour
     {
         pieceToMove = bossPiecesList[Random.Range(0, bossPiecesList.Count)];
         List<Vector2Int> movesList = board.GetMovementOptionsFor(pieceToMove.GetComponent<Piece>());
-        int randomIndex = Random.Range(0, movesList.Count);
-        Vector2Int randomMove = movesList[randomIndex];
-        BoardCell cell = board.matrix[randomMove.x, randomMove.y].cell;
+        int randomPos = Random.Range(0, movesList.Count);
+        BoardCell cell = board.GetCellAt(movesList[randomPos]);
         while (!IsTargetCellEmpty(cell, PieceColor.Black) && movesList.Count > 0)
         {
-            movesList.RemoveAt(randomIndex);
+            movesList.RemoveAt(randomPos);
             if (movesList.Count > 0)
             {
-                randomIndex = Random.Range(0, movesList.Count - 1);
-                randomMove = movesList[randomIndex];
-                cell = board.matrix[randomMove.x, randomMove.y].cell;
+                randomPos = Random.Range(0, movesList.Count - 1);
+                cell = board.GetCellAt(movesList[randomPos]);
             }
             else
                 cell = null;
@@ -305,7 +290,7 @@ public class BossSceneTurnManager : MonoBehaviour
         if (mouse == null) return;
 
         Ray cameraRay = cam.ScreenPointToRay(mouse.position.ReadValue());
-        Debug.DrawRay(cameraRay.origin, cameraRay.direction);
+        Debug.DrawRay(cameraRay.origin, 100 * cameraRay.direction, Color.red, 10);
         if (Physics.Raycast(cameraRay, out RaycastHit hitObject))
         {
             Debug.Log(hitObject.collider.gameObject.name);
@@ -315,35 +300,21 @@ public class BossSceneTurnManager : MonoBehaviour
 
     void LightPlayerHalfBoard(bool lightOn)
     {
-        if (lightOn)
+        for (int i = 0; i < board.NumRows; i++)
         {
-            for (int i = 0; i < board.NumRows; i++)
+            for (int j = 0; j < board.NumColumns / 2; j++)
             {
-                for (int j = 0; j < board.NumColumns / 2; j++)
+                BoardCell cell = board.GetCellAt(new Vector2Int(j, i));
+                if (cell != null)
                 {
-                    BoardCell cell = board.matrix[j, i].cell;
-                    if (cell != null)
-                    {
-                        GameObject panel = Instantiate(
-                            playerHalfBoardPanelGO,
-                            BoardPositionToWorldPosition(new Vector2Int(j, i), playerHalfBoardPanelGO.transform.position.y),
-                            Quaternion.identity,
-                            transform
-                        );
-                        playerHalfBoardPanels.Add(panel);
-                    }
+                    if (lightOn)
+                        cell.LightOnCell();
+                    else
+                        cell.LightOffCell();
                 }
             }
-            
         }
-        else
-        {
-            foreach (GameObject panel in playerHalfBoardPanels)
-            {
-                Destroy(panel);
-            }
-            playerHalfBoardPanels.Clear();
-        }
+
     }
 
     public void RestartScene()

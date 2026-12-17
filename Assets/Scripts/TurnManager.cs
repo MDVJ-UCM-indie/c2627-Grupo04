@@ -12,9 +12,6 @@ public class TurnManager : MonoBehaviour
     [SerializeField] Board board;
     [SerializeField] DiceUIView uiView;
     [SerializeField] public List<Vector2Int> availableMoves;
-    [SerializeField] public GameObject availableMoveSquare;
-    private List<GameObject> availableMoveSquares;
-    [SerializeField] public GameObject selectedPieceSquare;
     [SerializeField] public TMP_Text inventoryText;
     [SerializeField] public TMP_Text remainingMovesText;
     public List<PieceType> inventory;
@@ -37,7 +34,6 @@ public class TurnManager : MonoBehaviour
         roller.OnRolled += HandleRolled;
         roller.CanRoll = true;
         availableMoves = new List<Vector2Int> {};
-        availableMoveSquares = new List<GameObject> {};
     }
 
     void OnDisable(){
@@ -81,7 +77,8 @@ public class TurnManager : MonoBehaviour
         {
             RefreshAvailableMoves();
         }
-        else
+        
+        if (MovesRemaining == 0)
         {
             availableMoves.Clear();
             uiView.Clear();
@@ -225,23 +222,38 @@ public class TurnManager : MonoBehaviour
 
     public void ShowAvailableMovementVisuals()
     {
-        selectedPieceSquare.transform.position = BoardPositionToWorldPosition(playerPiece.position, 0.0001f);
-        selectedPieceSquare.SetActive(true);
+        BoardCell selectedCell = board.matrix[playerPiece.position.x, playerPiece.position.y].cell;
+        if (selectedCell == null)
+        {
+            Debug.LogWarning($"Invalid configuration reached: Player's position {playerPiece.position} has no board cell.");
+        }
+        else
+        {
+            selectedCell.SelectCell();
+        }
         foreach (Vector2Int candidate in availableMoves)
         {
-            GameObject obj = Instantiate(availableMoveSquare, BoardPositionToWorldPosition(candidate, 0.0001f), Quaternion.identity, transform);
-            availableMoveSquares.Add(obj);
+            BoardCell cell = board.matrix[candidate.x, candidate.y].cell;
+            if (cell != null)
+            {
+                cell.LightOnCell();
+            }
         }
     }
 
     public void ClearAvailableMovementVisuals()
     {
-        foreach (GameObject square in availableMoveSquares)
+        for (int i = 0; i < board.NumRows; ++i)
         {
-            Destroy(square);
+            for (int j = 0; j < board.NumColumns; ++j)
+            {
+                BoardCell cell = board.matrix[i, j].cell;
+                if (cell != null)
+                {
+                    cell.ResetCell();
+                }
+            }
         }
-        selectedPieceSquare.SetActive(false);
-        availableMoveSquares.Clear();
     }
 
     public void AddToInventory(PieceType type)

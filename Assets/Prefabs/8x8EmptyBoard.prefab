@@ -296,8 +296,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b26545578e9f1d04d968c080402cd724, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Board
+  generateBoard: 0
   numRows: 8
   numColumns: 8
+  boardRowSpacing: 1
+  boardColumnSpacing: 1
+  boardCellStartingColor: 1
+  whiteCellGO: {fileID: 0}
+  blackCellGO: {fileID: 0}
+  movementTesting: 0
+  moveStartRow: 8
+  moveStartColumn: 10
+  pieceToMove: 0
 --- !u!1 &6148715304877789404
 GameObject:
   m_ObjectHideFlags: 0
@@ -2412,7 +2422,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5976762105193142596, guid: 0e92138bbfa10f14ca818ef9bac74c1e, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.001
+      value: 0.0008
       objectReference: {fileID: 0}
     - target: {fileID: 5976762105193142596, guid: 0e92138bbfa10f14ca818ef9bac74c1e, type: 3}
       propertyPath: m_LocalPosition.z

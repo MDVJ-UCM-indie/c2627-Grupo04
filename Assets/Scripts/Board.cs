@@ -138,6 +138,12 @@ public class Board : MonoBehaviour
         return IsCellInsideBoard(cell.x, cell.y);
     }
 
+    public BoardCell GetCellAt(Vector2Int position)
+    {
+        if (!IsCellInsideBoard(position)) return null;
+        return matrix[position.x, position.y].cell;
+    }
+
     public List<Vector2Int> GetMovementOptionsFor(Piece piece)
     {
         List<Vector2Int> resultList = new List<Vector2Int>();
